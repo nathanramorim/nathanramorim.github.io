@@ -81,7 +81,7 @@ const experiencia = experiences.map((e) => ({
 		</div>
 	</section>
 
-	<section class="img-section" id="como-entrego">
+	<section class="img-section" id="como-entrego" data-rv-bg="Método">
 		<p class="eyebrow" style="text-align: center;">Como eu entrego</p>
 		<p class="section-lead">Cada tarefa é um card no GitHub Project. O agente só começa quando o card chega na coluna dele.</p>
 		<div class="img-wrap">
@@ -90,7 +90,7 @@ const experiencia = experiences.map((e) => ({
 		</div>
 	</section>
 
-	<section class="decisoes-section" id="decisoes">
+	<section class="decisoes-section" id="decisoes" data-rv-bg="Decisões">
 		<p class="eyebrow" style="text-align: center;">Decisões de arquitetura</p>
 		<h2 class="section-title">Duas decisões reais, contadas de forma simples</h2>
 		<p class="section-lead">Os clientes estão anonimizados. O que importa aqui é o porquê de cada escolha.</p>
@@ -127,7 +127,7 @@ const experiencia = experiences.map((e) => ({
 		</div>
 	</section>
 
-	<section class="exp-section" id="experiencia">
+	<section class="exp-section" id="experiencia" data-rv-bg="Experiência">
 		<p class="eyebrow" style="text-align: center;">Experiência</p>
 		<h2 class="section-title">Onde construí essa forma de trabalhar</h2>
 		<div class="exp-grid">
@@ -147,7 +147,7 @@ const experiencia = experiences.map((e) => ({
 		</div>
 	</section>
 
-	<section class="ferramentas-section" id="ferramentas">
+	<section class="ferramentas-section" id="ferramentas" data-rv-bg="Skills">
 		<p class="eyebrow" style="text-align: center;">Skills de IA · abertas</p>
 		<h2 class="section-title">Skills para Claude Code que facilitam o dia a dia</h2>
 		<p class="section-lead">
@@ -172,7 +172,7 @@ const experiencia = experiences.map((e) => ({
 		</div>
 	</section>
 
-	<section class="podcasts-section" id="podcasts">
+	<section class="podcasts-section" id="podcasts" data-rv-bg="Escuta">
 		<p class="eyebrow" style="text-align: center;">Podcasts</p>
 		<h2 class="section-title">Onde já conversei sobre isso</h2>
 		<div class="podcasts-grid">
@@ -366,9 +366,13 @@ const experiencia = experiences.map((e) => ({
 	}
 
 	.btn-outline {
-		background: var(--surface-solid);
+		background: var(--glass-bg);
 		color: var(--text) !important;
-		border-color: var(--surface-border);
+		border-color: var(--glass-border);
+		border-radius: 999px;
+		box-shadow: var(--glass-shadow);
+		-webkit-backdrop-filter: blur(14px);
+		backdrop-filter: blur(14px);
 	}
 
 	.btn-outline:hover {

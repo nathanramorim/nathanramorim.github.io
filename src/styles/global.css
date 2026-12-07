@@ -22,6 +22,11 @@
   --shadow-card:0 1px 2px rgba(15,23,42,.04), 0 8px 24px -12px rgba(15,23,42,.10);
   --glow:rgba(37,99,235,.12);
   --glow-strong:rgba(37,99,235,.25);
+  --rv-stroke:rgba(15,23,42,.06);
+  --rv-grid:rgba(15,23,42,.035);
+  --glass-bg:rgba(255,255,255,.6);
+  --glass-border:rgba(15,23,42,.1);
+  --glass-shadow:0 10px 30px -12px rgba(15,23,42,.18);
 }
 
 /* Tema escuro: tokens do design system pessoal (DESIGN.md v1.2).
@@ -47,6 +52,11 @@
   --shadow-card:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.6);
   --glow:rgba(79,142,247,.18);
   --glow-strong:rgba(79,142,247,.30);
+  --rv-stroke:rgba(255,255,255,.045);
+  --rv-grid:rgba(255,255,255,.025);
+  --glass-bg:linear-gradient(145deg, rgba(255,255,255,.05), rgba(255,255,255,.015));
+  --glass-border:rgba(255,255,255,.1);
+  --glass-shadow:0 10px 30px -12px rgba(0,0,0,.6);
 }
 
 :root{
@@ -55,6 +65,7 @@
   --mono:'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
   --pixel:var(--title);
   --radius:12px;
+  --ease-out:cubic-bezier(.22,.61,.36,1);
 }
 
 *{box-sizing:border-box;}
@@ -89,6 +100,61 @@ a:focus-visible, button:focus-visible{outline:2px solid var(--accent); outline-o
 
 .crt-overlay{
   display:none;
+}
+
+/* ---------- transições (feat-22) ---------- */
+/* rótulo gigante vazado ao fundo de cada seção */
+.rv-bg{
+  position:absolute;
+  left:50%;
+  top:8%;
+  z-index:0;
+  transform:translate(-50%, calc(var(--py, 0) * 1px));
+  font:800 clamp(5rem, 22vw, 20rem)/.8 var(--title);
+  letter-spacing:-.05em;
+  text-transform:uppercase;
+  white-space:nowrap;
+  color:transparent;
+  -webkit-text-stroke:1px var(--rv-stroke);
+  user-select:none;
+  pointer-events:none;
+}
+/* grade sutil, desvanecida nas bordas */
+.rv-grid{
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background-size:60px 60px;
+  background-image:linear-gradient(to right, var(--rv-grid) 1px, transparent 1px), linear-gradient(to bottom, var(--rv-grid) 1px, transparent 1px);
+  -webkit-mask-image:linear-gradient(to bottom, transparent, #000 30%, #000 70%, transparent);
+  mask-image:linear-gradient(to bottom, transparent, #000 30%, #000 70%, transparent);
+}
+/* o JS marca <html class="rv-on">; sem JS, todo o conteúdo fica visível */
+.rv-on #main-content > section{position:relative; overflow-x:clip;}
+.rv-on #main-content > section > .rv-item{position:relative; z-index:1;}
+.rv-on .rv-item{
+  opacity:0;
+  transform:translateY(28px);
+  filter:blur(6px);
+  transition:opacity 800ms var(--ease-out), transform 800ms var(--ease-out), filter 800ms var(--ease-out);
+  transition-delay:calc(var(--i, 0) * 90ms);
+}
+.rv-on .rv-item.is-in{opacity:1; transform:none; filter:none;}
+
+/* barra superior translúcida no topo; ganha fundo ao rolar */
+.chrome.at-top{
+  background:transparent;
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+  border-bottom-color:transparent;
+}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  .rv-bg{transform:translate(-50%, 0);}
+  .rv-on .rv-item{opacity:1; transform:none; filter:none; transition:none;}
+  .chrome{transition:none;}
 }
 
 /* botão de tema claro/escuro na barra superior */
