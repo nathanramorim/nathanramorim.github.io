@@ -10,6 +10,8 @@ import podcasts from '../data/sources/podcasts.json';
 import { GetExperienceHistory } from '../domain/usecases/GetExperienceHistory';
 
 const featuredPosts = await GetFeaturedPosts(2);
+// Skills e plugins abertos + o Forge SDD, que fica fora do JSON.
+const totalAbertas = ferramentas.length + 1;
 const { experiences } = await GetExperienceHistory();
 
 const WHATSAPP_URL =
@@ -59,7 +61,7 @@ const experiencia = experiences.map((e) => ({
 			<div class="hero-card-stats">
 				<div class="stat"><div class="stat-value">10+</div><div class="stat-label">Anos em desenvolvimento</div></div>
 				<div class="stat"><div class="stat-value">5+</div><div class="stat-label">Anos liderando times</div></div>
-				<div class="stat"><div class="stat-value">4</div><div class="stat-label">Ferramentas abertas</div></div>
+				<div class="stat"><div class="stat-value">{totalAbertas}</div><div class="stat-label">Skills e ferramentas abertas</div></div>
 				<div class="stat"><div class="stat-value">2</div><div class="stat-label">Podcasts</div></div>
 			</div>
 		</div>
@@ -143,10 +145,13 @@ const experiencia = experiences.map((e) => ({
 	</section>
 
 	<section class="ferramentas-section" id="ferramentas">
-		<p class="eyebrow" style="text-align: center;">Ferramentas abertas</p>
-		<h2 class="section-title">O que criei pra trabalhar com IA no dia a dia</h2>
+		<p class="eyebrow" style="text-align: center;">Skills de IA · abertas</p>
+		<h2 class="section-title">Skills para Claude Code que facilitam o dia a dia</h2>
 		<p class="section-lead">
-			Além do <a href="https://forge-sdd.vercel.app" target="_blank" rel="noopener">Forge SDD</a>, três plugins abertos pra Claude Code e agy.
+			Uma skill é uma habilidade pronta que você ensina ao Claude: em vez de explicar tudo de novo a
+			cada pedido, ele já sabe o caminho. Estas são as que criei e uso no meu trabalho, todas
+			abertas. Por trás delas está o <a href="https://forge-sdd.vercel.app" target="_blank" rel="noopener">Forge SDD</a>,
+			a metodologia que organiza o que a IA vai fazer.
 		</p>
 		<div class="ferramentas-grid">
 			{
@@ -154,6 +159,7 @@ const experiencia = experiences.map((e) => ({
 					<a class="ferramenta" href={f.url} target="_blank" rel="noopener">
 						<img src={f.imagem} alt={`Banner do ${f.nome}`} loading="lazy" width="1280" height="420" />
 						<div class="ferramenta-body">
+							<div class="ferramenta-tipo"><span class="chip">{f.tipo}</span></div>
 							<p class="ferramenta-nome">{f.nome}</p>
 							<p>{f.frase}</p>
 						</div>
@@ -295,17 +301,6 @@ const experiencia = experiences.map((e) => ({
 
 	.hero-card-chips {
 		margin-bottom: 20px;
-	}
-
-	.chip {
-		background: var(--panel);
-		border: 1px solid var(--panel-border);
-		color: var(--text);
-		font-family: var(--body);
-		font-size: 0.78rem;
-		font-weight: 600;
-		padding: 5px 12px;
-		border-radius: 8px;
 	}
 
 	.hero-card-stats {
@@ -593,6 +588,10 @@ const experiencia = experiences.map((e) => ({
 
 	.ferramenta-body p {
 		margin: 0;
+	}
+
+	.ferramenta-tipo {
+		margin-bottom: 8px;
 	}
 
 	.ferramenta-body .ferramenta-nome {

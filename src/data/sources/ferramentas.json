@@ -1,6 +1,7 @@
 [
   {
     "nome": "diagram-studio",
+    "tipo": "Plugin Claude Code · agy",
     "frase": "Diagrama técnico bonito e padronizado, sem abrir ferramenta de desenho",
     "problema": "Todo diagrama sai num estilo diferente, desalinhado, e dá trabalho manter.",
     "solucao": "Você descreve o que quer e ele gera a imagem em SVG e PNG, com setas retas, texto que cabe e assinatura. Os desenhos desta página saíram dele.",
@@ -9,6 +10,7 @@
   },
   {
     "nome": "readme-studio",
+    "tipo": "Plugin Claude Code · agy",
     "frase": "A página de apresentação do projeto pronta em um comando",
     "problema": "README sem padrão, que não explica nem vende o projeto.",
     "solucao": "Lê o projeto, gera banner com a marca, selos e tabela de versões, e só grava depois do seu sim.",
@@ -17,10 +19,56 @@
   },
   {
     "nome": "drive-hub-sync",
+    "tipo": "Plugin Claude Code · agy",
     "frase": "A documentação de todos os projetos organizada num lugar só",
     "problema": "Documento de cada projeto espalhado, sem visão do todo.",
     "solucao": "Gera a documentação e sincroniza uma estrutura padrão no Google Drive, pronta pro NotebookLM conhecer todos os projetos. Código e senhas nunca sobem.",
     "imagem": "/images/ferramentas/drive-hub-sync.svg",
     "url": "https://github.com/nathanramorim/drive-hub-sync"
+  },
+  {
+    "nome": "site-map-studio",
+    "tipo": "Skill",
+    "frase": "O Claude acha o botão certo de primeira em qualquer site",
+    "problema": "Quando o Claude usa o navegador, ele tira foto da tela, procura o botão e chuta endereços até acertar. Funciona, mas demora.",
+    "solucao": "Entrega um mapa da página assim que ela abre: onde está cada botão, quais endereços existem de verdade e o que já se sabe do site. O mesmo mapa junta dados para analisar um perfil ou um site.",
+    "imagem": "/images/ferramentas/site-map-studio.svg",
+    "url": "https://github.com/nathanramorim/site-map-studio"
+  },
+  {
+    "nome": "design-system-studio",
+    "tipo": "Plugin Claude Code · agy",
+    "frase": "Passe a URL e receba o design system do site",
+    "problema": "Copiar a identidade visual de um site na mão leva tempo, e cada vez que você pede para a IA a paleta sai diferente.",
+    "solucao": "Lê o site e monta paleta, fontes, tokens, componentes e logo com regras fixas, sem IA na extração. A mesma URL gera sempre o mesmo resultado, pronto para revisar.",
+    "imagem": "/images/ferramentas/design-system-studio.svg",
+    "url": "https://github.com/nathanramorim/design-system-studio"
+  },
+  {
+    "nome": "mcp-picker",
+    "tipo": "Plugin Claude Code",
+    "frase": "Escolha quais conexões o Claude liga em cada sessão",
+    "problema": "Com muitas integrações (MCPs) configuradas, toda sessão abre com tudo ligado, mesmo o que você não vai usar.",
+    "solucao": "No início da sessão, uma janela pergunta quais ligar e lembra da última escolha. Automações sem tela continuam com tudo ligado.",
+    "imagem": "/images/ferramentas/mcp-picker.svg",
+    "url": "https://github.com/nathanramorim/mcp-picker"
+  },
+  {
+    "nome": "reel-studio",
+    "tipo": "Plugin Claude Code",
+    "frase": "O vídeo que você já gravou vira reel, na sua marca",
+    "problema": "Transformar um vídeo longo em reel exige editar, cortar e legendar, ou pagar alguém para isso.",
+    "solucao": "Corta o melhor trecho do vídeo ou reescreve a fala como roteiro animado, nas suas cores. O vídeo nunca sai do seu computador, e nada é gerado sem a sua aprovação.",
+    "imagem": "/images/ferramentas/reel-studio.svg",
+    "url": "https://github.com/nathanramorim/reel-studio"
+  },
+  {
+    "nome": "voice-studio",
+    "tipo": "Plugin Claude Code",
+    "frase": "Narre um texto ou duble um vídeo com a sua voz",
+    "problema": "Narração e dublagem com voz própria normalmente pedem estúdio ou assinatura de serviço de voz.",
+    "solucao": "Clona a sua voz no seu computador, a partir de uma amostra curta, para narrar textos e traduzir vídeos para outro idioma. Grátis, e o áudio não sai da sua máquina.",
+    "imagem": "/images/ferramentas/voice-studio.svg",
+    "url": "https://github.com/nathanramorim/voice-studio"
   }
 ]

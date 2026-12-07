@@ -42,6 +42,10 @@ técnico.
   `<p>`, prefira seletor `.algo > p` (filho direto) em vez de `.algo p`
   quando o container também tiver um `.eyebrow` dentro.
 
+### Chip (rótulo curto de tipo ou categoria)
+- `.chip` é global (`global.css`). Para espaçar, envolver num container
+  (ex. `.ferramenta-tipo`), sem sobrescrever o próprio `.chip` (Regra 1).
+
 ### Ritmo vertical
 - Toda seção de nível superior de uma página usa `padding: 72px 0`. Não usar
   margens ad-hoc em grids/listas internos para espaçamento externo — quem
