@@ -8,14 +8,14 @@ Fase 15 (Portfólio de Projetos)                      [x] done — publicado no 
 ```
 
 ## Features ativas
-Nenhuma. `feat-18-alinhar-perfil-github` pronta na branch `feat/alinhar-perfil-github` (PR aberto). `feat-17` aguarda merge.
+Nenhuma. Discovery 05 (reposicionamento: método + Busize, DS, tema claro/escuro, transições, ferramentas novas, Biblioteca com Access) aguardando respostas.
 
 ## Próximo passo
-**Melhoria futura:** Trocar os 3 cards ilustrados na página `/projetos` (Hub de Agentes, Agenda Isô, Gestor de Aluguéis) por screenshot real quando disponíveis.
-**Bloqueios:** —
+Responder as 4 perguntas do `discovery-05` e abrir `feat-19-ferramentas-novas` via /nova-feature.
+**Bloqueios:** confirmar o DS ("Resource AI"), a fonte e o endereço da Biblioteca.
 
 ## Handoff da última sessão
-- `feat-18`: site alinhado ao perfil do GitHub (título, 5+ liderando, IA, tecnologias enxutas, decisões e ferramentas em `/projetos`, podcasts no CV). Build ok.
+- Domínio nathanramorim.com no ar (PR #32). Discovery 05 em `sdd/discovery/*-05-*`.
 
 ## Última sessão
 - Liberados todos os posts do blog e revisada a linkagem interna SEO por assunto.
