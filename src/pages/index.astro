@@ -85,7 +85,8 @@ const experiencia = experiences.map((e) => ({
 		<p class="eyebrow" style="text-align: center;">Como eu entrego</p>
 		<p class="section-lead">Cada tarefa é um card no GitHub Project. O agente só começa quando o card chega na coluna dele.</p>
 		<div class="img-wrap">
-			<img src="/images/home/fluxo-entrega.svg" alt="Fluxo de entrega: problema, o que fazer, pessoa aprova, agentes de IA, no ar" width="1280" height="406" />
+			<img class="img-tema-claro" src="/images/home/fluxo-entrega.svg" alt="Fluxo de entrega: problema, o que fazer, pessoa aprova, agentes de IA, no ar" width="1280" height="406" />
+			<img class="img-tema-escuro" src="/images/home/fluxo-entrega-escuro.svg" alt="" aria-hidden="true" width="1280" height="406" />
 		</div>
 	</section>
 
@@ -113,14 +114,16 @@ const experiencia = experiences.map((e) => ({
 	<section class="img-section">
 		<p class="eyebrow" style="text-align: center;">Como eu decido</p>
 		<div class="img-wrap">
-			<img src="/images/home/principios.svg" alt="Seis princípios: governança primeiro, escrever antes de codar, custo é requisito, só o necessário, fazer uma vez e usar sempre, pessoa decide" loading="lazy" width="1280" height="476" />
+			<img class="img-tema-claro" src="/images/home/principios.svg" alt="Seis princípios: governança primeiro, escrever antes de codar, custo é requisito, só o necessário, fazer uma vez e usar sempre, pessoa decide" loading="lazy" width="1280" height="476" />
+			<img class="img-tema-escuro" src="/images/home/principios-escuro.svg" alt="" aria-hidden="true" loading="lazy" width="1280" height="476" />
 		</div>
 	</section>
 
 	<section class="img-section">
 		<p class="eyebrow" style="text-align: center;">Resultados</p>
 		<div class="img-wrap">
-			<img src="/images/home/cases.svg" alt="Três cases: escritório contábil, rede de autopeças e SaaS indo para produção" loading="lazy" width="1280" height="466" />
+			<img class="img-tema-claro" src="/images/home/cases.svg" alt="Três cases: escritório contábil, rede de autopeças e SaaS indo para produção" loading="lazy" width="1280" height="466" />
+			<img class="img-tema-escuro" src="/images/home/cases-escuro.svg" alt="" aria-hidden="true" loading="lazy" width="1280" height="466" />
 		</div>
 	</section>
 
@@ -263,10 +266,10 @@ const experiencia = experiences.map((e) => ({
 	}
 
 	.hero-card {
-		background: #fff;
+		background: var(--surface-solid);
 		border: 1px solid var(--panel-border);
 		border-radius: 20px;
-		box-shadow: var(--shadow, 0 1px 2px rgba(15, 23, 42, .04), 0 8px 24px -12px rgba(15, 23, 42, .10));
+		box-shadow: var(--shadow-card);
 		padding: 28px;
 		text-align: center;
 	}
@@ -354,7 +357,7 @@ const experiencia = experiences.map((e) => ({
 
 	.btn-primary {
 		background: var(--cyan);
-		color: #fff !important;
+		color: var(--on-accent) !important;
 	}
 
 	.btn-primary:hover {
@@ -363,7 +366,7 @@ const experiencia = experiences.map((e) => ({
 	}
 
 	.btn-outline {
-		background: #fff;
+		background: var(--surface-solid);
 		color: var(--text) !important;
 		border-color: var(--panel-border);
 	}
@@ -569,7 +572,7 @@ const experiencia = experiences.map((e) => ({
 
 	.ferramenta:hover {
 		transform: translateY(-2px);
-		box-shadow: 0 8px 24px rgba(37, 99, 235, 0.12);
+		box-shadow: 0 8px 24px var(--glow);
 		text-decoration: none;
 	}
 

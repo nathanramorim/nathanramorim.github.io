@@ -1,34 +1,60 @@
-:root{
-  color-scheme:light only;
+/* Tema claro (padrão) e escuro. O atributo data-theme no <html> escolhe o tema;
+   o script inline do RetroLayout define o valor antes da primeira pintura. */
+:root, :root[data-theme="claro"]{
+  color-scheme:light;
 
-  /* Tokens semânticos (nomes do design system pessoal, resources-ia/nathan-amorim).
-     Tema claro: valores atuais da paleta do site. O tema escuro entra na feat-21. */
+  /* Tokens semânticos (nomes do design system pessoal, resources-ia/nathan-amorim). */
   --bg:#ffffff;
   --surface:#f6f8fb;
+  --surface-solid:#ffffff;
   --surface-border:#e4e9f0;
   --surface-border-strong:#bfd3f5;
   --text:#0f172a;
   --muted:#5b6675;
   --accent:#2563eb;
   --accent2:#1d4ed8;
+  --accent-soft:#eff4ff;
+  --on-accent:#ffffff;
   --success:#15803d;
   --danger:#dc2626;
   --amber:#d97706;
+  --chrome-bg:rgba(255,255,255,.9);
+  --shadow-card:0 1px 2px rgba(15,23,42,.04), 0 8px 24px -12px rgba(15,23,42,.10);
+  --glow:rgba(37,99,235,.12);
+  --glow-strong:rgba(37,99,235,.25);
+}
 
+/* Tema escuro: tokens do design system pessoal (DESIGN.md v1.2).
+   --on-accent escuro é exceção ao DS: texto claro sobre --accent não passa 4,5:1 em texto pequeno. */
+:root[data-theme="escuro"]{
+  color-scheme:dark;
+
+  --bg:#0d0f14;
+  --surface:#1a1d24;
+  --surface-solid:#14171e;
+  --surface-border:#2a303c;
+  --surface-border-strong:#34507f;
+  --text:#e9ecf4;
+  --muted:#99a2b8;
+  --accent:#4f8ef7;
+  --accent2:#8aa4ff;
+  --accent-soft:#1c2a44;
+  --on-accent:#0d0f14;
+  --success:#22c55e;
+  --danger:#ef4444;
+  --amber:#e4b25a;
+  --chrome-bg:rgba(13,15,20,.9);
+  --shadow-card:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.6);
+  --glow:rgba(79,142,247,.18);
+  --glow-strong:rgba(79,142,247,.30);
+}
+
+:root{
   --title:'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --body:'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono:'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
   --pixel:var(--title);
   --radius:12px;
-
-  /* Aliases dos nomes antigos, mantidos durante a migração. Remover ao fim da feat-21. */
-  --panel:var(--surface);
-  --panel-border:var(--surface-border);
-  --panel-border-strong:var(--surface-border-strong);
-  --text-dim:var(--muted);
-  --cyan:var(--accent);
-  --green:var(--accent2);
-  --red:var(--danger);
 }
 
 *{box-sizing:border-box;}
@@ -41,18 +67,18 @@ body{
   font-family:var(--body);
 }
 
-a{color:var(--cyan); text-decoration:none;}
+a{color:var(--accent); text-decoration:none;}
 a:hover{text-decoration:underline;}
-a:focus-visible, button:focus-visible{outline:2px solid var(--cyan); outline-offset:2px;}
+a:focus-visible, button:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
 
 .skip-link{
   position:absolute;
   top:-40px;
   left:8px;
   z-index:100;
-  background:var(--panel);
-  color:var(--cyan);
-  border:1px solid var(--panel-border-strong);
+  background:var(--surface);
+  color:var(--accent);
+  border:1px solid var(--surface-border-strong);
   border-radius:var(--radius);
   padding:8px 14px;
   font-family:var(--mono);
@@ -65,14 +91,41 @@ a:focus-visible, button:focus-visible{outline:2px solid var(--cyan); outline-off
   display:none;
 }
 
+/* botão de tema claro/escuro na barra superior */
+.tema-toggle{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:32px;
+  height:32px;
+  padding:0;
+  background:var(--surface-solid);
+  color:var(--muted);
+  border:1px solid var(--surface-border);
+  border-radius:8px;
+  cursor:pointer;
+}
+.tema-toggle:hover{color:var(--accent); border-color:var(--surface-border-strong);}
+.tema-toggle[aria-pressed="true"]{color:var(--accent);}
+
+/* imagens com versão por tema: a escura só aparece no tema escuro */
+.img-tema-escuro{display:none;}
+:root[data-theme="escuro"] .img-tema-claro{display:none;}
+:root[data-theme="escuro"] .img-tema-escuro{display:block;}
+
+@media print{
+  .img-tema-escuro{display:none !important;}
+  .img-tema-claro{display:block !important;}
+}
+
 /* barra superior fixa, estilo nav clean */
 .chrome{
   display:flex;
   align-items:center;
   gap:8px;
-  background:rgba(255,255,255,.9);
+  background:var(--chrome-bg);
   backdrop-filter:blur(10px);
-  border-bottom:1px solid var(--panel-border);
+  border-bottom:1px solid var(--surface-border);
   padding:14px 24px;
   font-family:var(--body);
   position:sticky;
@@ -80,18 +133,18 @@ a:focus-visible, button:focus-visible{outline:2px solid var(--cyan); outline-off
   z-index:40;
 }
 .chrome-title{font-size:16px; font-weight:800; color:var(--text); letter-spacing:-0.2px;}
-.chrome-title:hover{text-decoration:none; color:var(--cyan);}
+.chrome-title:hover{text-decoration:none; color:var(--accent);}
 .chrome-nav{margin-left:auto; display:flex; align-items:center; gap:20px; font-size:13px;}
-.chrome-nav a{color:var(--text-dim); font-weight:600;}
-.chrome-nav a:hover{color:var(--cyan); text-decoration:none;}
+.chrome-nav a{color:var(--muted); font-weight:600;}
+.chrome-nav a:hover{color:var(--accent); text-decoration:none;}
 .chrome-nav .chrome-cta{
-  background:var(--cyan);
-  color:#fff !important;
+  background:var(--accent);
+  color:var(--on-accent) !important;
   padding:8px 16px;
   border-radius:8px;
   font-weight:700;
 }
-.chrome-nav .chrome-cta:hover{background:var(--green); text-decoration:none;}
+.chrome-nav .chrome-cta:hover{background:var(--accent2); text-decoration:none;}
 
 .cursor{display:none;}
 @media (prefers-reduced-motion: reduce){
@@ -149,9 +202,9 @@ main{
   font-weight:800 !important;
   letter-spacing:1.2px;
   text-transform:uppercase;
-  color:var(--cyan) !important;
-  background:#eff4ff;
-  border:1px solid var(--panel-border-strong);
+  color:var(--accent) !important;
+  background:var(--accent-soft);
+  border:1px solid var(--surface-border-strong);
   padding:6px 14px;
   border-radius:999px;
   margin:0 0 18px;
@@ -174,8 +227,8 @@ main{
 /* padrão: chip (rótulo curto de tipo ou categoria, ex. tipo de skill) */
 .chip{
   display:inline-block;
-  background:var(--panel);
-  border:1px solid var(--panel-border);
+  background:var(--surface);
+  border:1px solid var(--surface-border);
   color:var(--text);
   font-family:var(--body);
   font-size:0.78rem;
@@ -203,7 +256,7 @@ h1.post-title{
   margin:0 0 22px;
   letter-spacing:0.1px;
 }
-.article strong{color:var(--cyan); font-weight:600;}
+.article strong{color:var(--accent); font-weight:600;}
 .article p:last-child{margin-bottom:0;}
 
 .article img{
@@ -212,7 +265,7 @@ h1.post-title{
   height:auto;
   margin:0 0 22px;
   border-radius:var(--radius);
-  border:1px solid var(--panel-border);
+  border:1px solid var(--surface-border);
 }
 
 .article ul{margin:0 0 22px; padding-left:22px;}
@@ -223,15 +276,15 @@ h1.post-title{
   color:var(--text);
   margin-bottom:8px;
 }
-.article li strong{color:var(--cyan); font-weight:600;}
+.article li strong{color:var(--accent); font-weight:600;}
 
 /* CTA reutilizável dentro do corpo de um post */
 .article-cta{
   display:inline-flex;
   align-items:center;
   gap:8px;
-  background:var(--cyan);
-  color:#fff;
+  background:var(--accent);
+  color:var(--on-accent);
   font-family:var(--body);
   font-weight:700;
   font-size:15px;
@@ -240,30 +293,30 @@ h1.post-title{
   text-decoration:none;
   margin:8px 0 22px;
 }
-.article-cta:hover{background:var(--green); text-decoration:none; color:#fff;}
+.article-cta:hover{background:var(--accent2); text-decoration:none; color:var(--on-accent);}
 
 /* assinatura padrão ao final de um post */
 .post-signature{
   margin-top:40px;
   padding-top:20px;
-  border-top:1px solid var(--panel-border);
+  border-top:1px solid var(--surface-border);
   font-family:var(--body);
   font-size:13px;
-  color:var(--text-dim);
+  color:var(--muted);
   text-align:center;
 }
-.post-signature a{color:var(--cyan);}
+.post-signature a{color:var(--accent);}
 
 .divider{
   border:none;
-  border-top:1px dashed var(--panel-border-strong);
+  border-top:1px dashed var(--surface-border-strong);
   margin:44px 0 36px;
 }
 
 /* resumo de chamada, ainda faz parte da voz do post */
 .callout{
-  background:var(--panel);
-  border-left:2px solid var(--green);
+  background:var(--surface);
+  border-left:2px solid var(--accent2);
   padding:18px 22px;
   border-radius:0 var(--radius) var(--radius) 0;
   margin-bottom:28px;
@@ -280,7 +333,7 @@ h1.post-title{
   font-size:10.5px;
   text-transform:uppercase;
   letter-spacing:0.6px;
-  color:var(--green);
+  color:var(--accent2);
   display:block;
   margin-bottom:8px;
 }
@@ -291,16 +344,16 @@ h1.post-title{
   font-weight:600;
   display:inline-block;
   padding:4px 10px;
-  border:1px solid var(--panel-border-strong);
+  border:1px solid var(--surface-border-strong);
   border-radius:8px;
-  background:#eff4ff;
-  color:var(--cyan);
+  background:var(--accent-soft);
+  color:var(--accent);
   font-size:12.5px;
 }
 
 /* notas de producao, deliberadamente separadas do post real */
 .production-notes{
-  border:1px solid var(--panel-border);
+  border:1px solid var(--surface-border);
   border-radius:var(--radius);
   overflow:hidden;
 }
@@ -310,12 +363,12 @@ h1.post-title{
   padding:14px 20px;
   font-family:var(--mono);
   font-size:12px;
-  color:var(--text-dim);
+  color:var(--muted);
   letter-spacing:0.3px;
   display:flex;
   align-items:center;
   gap:8px;
-  background:var(--panel);
+  background:var(--surface);
 }
 .production-notes summary::before{content:"▸"; color:var(--amber);}
 .production-notes[open] summary::before{content:"▾";}
@@ -334,14 +387,14 @@ h1.post-title{
 .notes-field p{
   font-family:var(--mono);
   font-size:13px;
-  color:var(--text-dim);
+  color:var(--muted);
   line-height:1.6;
   margin:0;
 }
 
 .status-line{font-family:var(--mono); font-size:13px; margin:0 0 6px;}
-.status-ok{color:var(--green);}
-.status-fail{color:var(--red);}
+.status-ok{color:var(--accent2);}
+.status-fail{color:var(--danger);}
 
 .post-nav{
   display:flex;
@@ -349,13 +402,13 @@ h1.post-title{
   gap:16px;
   margin-top:56px;
   padding-top:24px;
-  border-top:1px solid var(--panel-border);
+  border-top:1px solid var(--surface-border);
   font-family:var(--mono);
   font-size:13px;
 }
-.post-nav a{color:var(--text-dim);}
-.post-nav a:hover{color:var(--cyan);}
-.post-nav .to-index{color:var(--green);}
+.post-nav a{color:var(--muted);}
+.post-nav a:hover{color:var(--accent);}
+.post-nav .to-index{color:var(--accent2);}
 
 /* pagina de indice */
 .index-hero{max-width:760px; margin:0 auto; padding:56px 24px 20px;}
@@ -368,7 +421,7 @@ h1.post-title{
   line-height:1.2;
   margin:14px 0 16px;
 }
-.index-hero p{font-family:var(--body); color:var(--text-dim); font-size:16px; line-height:1.7;}
+.index-hero p{font-family:var(--body); color:var(--muted); font-size:16px; line-height:1.7;}
 
 .hero-with-avatar{display:flex; align-items:center; gap:28px;}
 .hero-with-avatar h1{margin-top:0;}
@@ -376,19 +429,19 @@ h1.post-title{
 .index-list{max-width:760px; margin:24px auto 96px; padding:0 24px;}
 .index-item{
   display:block;
-  background:var(--panel);
-  border:1px solid var(--panel-border);
+  background:var(--surface);
+  border:1px solid var(--surface-border);
   border-radius:var(--radius);
   padding:20px 22px;
   margin-bottom:14px;
 }
-.index-item:hover{border-color:var(--panel-border-strong); text-decoration:none;}
-.index-item .idx-eyebrow{font-family:var(--mono); font-size:11px; color:var(--green); margin-bottom:6px;}
+.index-item:hover{border-color:var(--surface-border-strong); text-decoration:none;}
+.index-item .idx-eyebrow{font-family:var(--mono); font-size:11px; color:var(--accent2); margin-bottom:6px;}
 .index-item .idx-title{font-family:var(--body); font-weight:600; font-size:17px; color:var(--text);}
-.index-item .idx-goal{font-family:var(--body); font-size:14px; color:var(--text-dim); margin-top:6px;}
+.index-item .idx-goal{font-family:var(--body); font-size:14px; color:var(--muted); margin-top:6px;}
 
 .index-item-inactive{opacity:0.5; cursor:not-allowed;}
-.index-item-inactive:hover{border-color:var(--panel-border);}
+.index-item-inactive:hover{border-color:var(--surface-border);}
 .idx-badge{
   font-family:var(--mono);
   font-size:10px;
