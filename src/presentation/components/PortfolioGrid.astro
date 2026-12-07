@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 import type { PortfolioProject } from '../../domain/entities/PortfolioProject';
 
 interface Props {
@@ -13,7 +14,8 @@ const { projects } = Astro.props;
 		projects.map((project) => (
 			<article class:list={['portfolio-card', { 'portfolio-card-destaque': project.destaque }]}>
 				<div class="portfolio-image-wrap">
-					<img src={project.image} alt={project.imageAlt} loading="lazy" width="1200" height="750" />
+					<img class="img-tema-claro" src={project.image} alt={project.imageAlt} loading="lazy" width="1200" height="750" />
+					<img class="img-tema-escuro" src={project.image.replace('.svg', '-escuro.svg')} alt="" aria-hidden="true" loading="lazy" width="1200" height="750" />
 				</div>
 				<div class="portfolio-body">
 					<p class="portfolio-status">{project.status}</p>
@@ -21,15 +23,15 @@ const { projects } = Astro.props;
 					<p class="portfolio-tagline">{project.tagline}</p>
 
 					<div class="portfolio-field">
-						<p class="portfolio-field-label">🤔 O problema</p>
+						<p class="portfolio-field-label"><Icon name="help" size={16} /> O problema</p>
 						<p class="portfolio-field-text">{project.problema}</p>
 					</div>
 					<div class="portfolio-field">
-						<p class="portfolio-field-label">🛠️ O que eu fiz</p>
+						<p class="portfolio-field-label"><Icon name="wrench" size={16} /> O que eu fiz</p>
 						<p class="portfolio-field-text">{project.solucao}</p>
 					</div>
 					<div class="portfolio-field">
-						<p class="portfolio-field-label">✅ Resultado</p>
+						<p class="portfolio-field-label"><Icon name="check-circle" size={16} /> Resultado</p>
 						<p class="portfolio-field-text">{project.resultado}</p>
 					</div>
 

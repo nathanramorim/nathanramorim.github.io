@@ -1,4 +1,5 @@
 ---
+import Icon from '../presentation/components/Icon.astro';
 import RetroLayout from '../layouts/RetroLayout.astro';
 import SiteFooter from '../presentation/components/SiteFooter.astro';
 import PortfolioGrid from '../presentation/components/PortfolioGrid.astro';
@@ -73,7 +74,7 @@ const WHATSAPP_URL =
 			assim quer trocar uma ideia, é só chamar.
 		</p>
 		<div class="footer-actions">
-			<a class="btn-primary" href={WHATSAPP_URL} target="_blank" rel="noopener">💬 Falar no WhatsApp</a>
+			<a class="btn-primary" href={WHATSAPP_URL} target="_blank" rel="noopener"><Icon name="message" size={16} /> Falar no WhatsApp</a>
 			<a class="btn-outline" href="/">← Voltar pro início</a>
 		</div>
 	</section>
