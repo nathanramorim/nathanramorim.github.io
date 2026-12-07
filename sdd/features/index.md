@@ -36,3 +36,4 @@ main (feat-00 a feat-04 já mergeadas e em produção)
 | 18 | feat-18-alinhar-perfil-github.md | feat/alinhar-perfil-github | 18 | done |
 | 19 | feat-19-skills-de-ia.md | feat/skills-de-ia | 19 | done |
 | 20 | feat-20-tokens-design-system.md | feat/tokens-design-system | 20 | done |
+| 24 | feat-24-link-biblioteca.md | feat/link-biblioteca | 24 | done |
