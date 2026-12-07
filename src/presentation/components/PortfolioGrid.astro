@@ -14,7 +14,8 @@ const { projects } = Astro.props;
 		projects.map((project) => (
 			<article class:list={['portfolio-card', { 'portfolio-card-destaque': project.destaque }]}>
 				<div class="portfolio-image-wrap">
-					<img src={project.image} alt={project.imageAlt} loading="lazy" width="1200" height="750" />
+					<img class="img-tema-claro" src={project.image} alt={project.imageAlt} loading="lazy" width="1200" height="750" />
+					<img class="img-tema-escuro" src={project.image.replace('.svg', '-escuro.svg')} alt="" aria-hidden="true" loading="lazy" width="1200" height="750" />
 				</div>
 				<div class="portfolio-body">
 					<p class="portfolio-status">{project.status}</p>

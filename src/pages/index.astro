@@ -100,7 +100,8 @@ const experiencia = experiences.map((e) => ({
 				decisoes.map((d) => (
 					<article class="decisao">
 						<h3>{d.titulo}</h3>
-						<img src={d.imagem} alt={d.imagemAlt} loading="lazy" width="1280" height="546" />
+						<img class="img-tema-claro" src={d.imagem} alt={d.imagemAlt} loading="lazy" width="1280" height="546" />
+						<img class="img-tema-escuro" src={d.imagem.replace('.svg', '-escuro.svg')} alt="" aria-hidden="true" loading="lazy" width="1280" height="546" />
 						<div class="decisao-grid">
 							<div><p class="decisao-label"><Icon name="target" size={16} /> O desafio</p><p>{d.desafio}</p></div>
 							<div><p class="decisao-label"><Icon name="check-circle" size={16} /> A decisão</p><p>{d.decisao}</p></div>

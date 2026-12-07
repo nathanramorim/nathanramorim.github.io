@@ -175,9 +175,9 @@ a:focus-visible, button:focus-visible{outline:2px solid var(--accent); outline-o
 .tema-toggle[aria-pressed="true"]{color:var(--accent);}
 
 /* imagens com versão por tema: a escura só aparece no tema escuro */
-/* especificidade alta: a regra de layout das imagens (.img-wrap img) não pode vencer */
-html:not([data-theme="escuro"]) .img-wrap img.img-tema-escuro{display:none;}
-html[data-theme="escuro"] .img-wrap img.img-tema-claro{display:none;}
+/* !important: regras de layout de componentes (ex. .portfolio-image-wrap img) não podem vencer a troca de tema */
+html:not([data-theme="escuro"]) img.img-tema-escuro{display:none !important;}
+html[data-theme="escuro"] img.img-tema-claro{display:none !important;}
 
 @media print{
   .img-tema-escuro{display:none !important;}
@@ -289,6 +289,9 @@ main{
   background:rgba(255,255,255,.08) !important;
   border-color:rgba(255,255,255,.2) !important;
 }
+
+/* ícones em botões e rótulos */
+.btn-primary .icon, .btn-outline .icon{margin-right:8px;}
 
 /* padrão: chip (rótulo curto de tipo ou categoria, ex. tipo de skill) */
 .chip{
