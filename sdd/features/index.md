@@ -36,3 +36,5 @@ main (feat-00 a feat-04 já mergeadas e em produção)
 | 18 | feat-18-alinhar-perfil-github.md | feat/alinhar-perfil-github | 18 | done |
 | 19 | feat-19-skills-de-ia.md | feat/skills-de-ia | 19 | done |
 | 20 | feat-20-tokens-design-system.md | feat/tokens-design-system | 20 | done |
+| 20 | feat-20-tokens-design-system.md | feat/tokens-design-system | 20 | done (PR #34) |
+| 21 | feat-21-tema-claro-escuro.md | feat/tema-claro-escuro | 21 | done |

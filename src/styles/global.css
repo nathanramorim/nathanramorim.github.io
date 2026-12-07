@@ -109,9 +109,9 @@ a:focus-visible, button:focus-visible{outline:2px solid var(--accent); outline-o
 .tema-toggle[aria-pressed="true"]{color:var(--accent);}
 
 /* imagens com versão por tema: a escura só aparece no tema escuro */
-.img-tema-escuro{display:none;}
-:root[data-theme="escuro"] .img-tema-claro{display:none;}
-:root[data-theme="escuro"] .img-tema-escuro{display:block;}
+/* especificidade alta: a regra de layout das imagens (.img-wrap img) não pode vencer */
+html:not([data-theme="escuro"]) .img-wrap img.img-tema-escuro{display:none;}
+html[data-theme="escuro"] .img-wrap img.img-tema-claro{display:none;}
 
 @media print{
   .img-tema-escuro{display:none !important;}

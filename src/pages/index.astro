@@ -215,7 +215,7 @@ const experiencia = experiences.map((e) => ({
 
 <style>
 	.accent {
-		color: var(--cyan);
+		color: var(--accent);
 	}
 
 	.hero-grid {
@@ -239,7 +239,7 @@ const experiencia = experiences.map((e) => ({
 
 	.hero-copy p {
 		font-family: var(--body);
-		color: var(--text-dim);
+		color: var(--muted);
 		font-size: 1rem;
 		line-height: 1.7;
 	}
@@ -258,16 +258,16 @@ const experiencia = experiences.map((e) => ({
 		font-family: var(--body);
 		font-size: 0.78rem;
 		font-weight: 600;
-		color: var(--text-dim);
-		background: var(--panel);
-		border: 1px solid var(--panel-border);
+		color: var(--muted);
+		background: var(--surface);
+		border: 1px solid var(--surface-border);
 		padding: 6px 12px;
 		border-radius: 999px;
 	}
 
 	.hero-card {
 		background: var(--surface-solid);
-		border: 1px solid var(--panel-border);
+		border: 1px solid var(--surface-border);
 		border-radius: 20px;
 		box-shadow: var(--shadow-card);
 		padding: 28px;
@@ -289,7 +289,7 @@ const experiencia = experiences.map((e) => ({
 	.hero-card-role {
 		font-family: var(--body);
 		font-size: 0.84rem;
-		color: var(--cyan);
+		color: var(--accent);
 		font-weight: 700;
 		margin-top: 4px;
 		margin-bottom: 16px;
@@ -313,8 +313,8 @@ const experiencia = experiences.map((e) => ({
 	}
 
 	.stat {
-		background: var(--panel);
-		border: 1px solid var(--panel-border);
+		background: var(--surface);
+		border: 1px solid var(--surface-border);
 		border-radius: 12px;
 		padding: 12px 8px;
 	}
@@ -323,14 +323,14 @@ const experiencia = experiences.map((e) => ({
 		font-family: var(--body);
 		font-size: 1.35rem;
 		font-weight: 900;
-		color: var(--cyan);
+		color: var(--accent);
 		line-height: 1;
 	}
 
 	.stat-label {
 		font-family: var(--body);
 		font-size: 0.68rem;
-		color: var(--text-dim);
+		color: var(--muted);
 		margin-top: 4px;
 		font-weight: 500;
 	}
@@ -356,24 +356,24 @@ const experiencia = experiences.map((e) => ({
 	}
 
 	.btn-primary {
-		background: var(--cyan);
+		background: var(--accent);
 		color: var(--on-accent) !important;
 	}
 
 	.btn-primary:hover {
-		background: var(--green);
+		background: var(--accent2);
 		text-decoration: none;
 	}
 
 	.btn-outline {
 		background: var(--surface-solid);
 		color: var(--text) !important;
-		border-color: var(--panel-border);
+		border-color: var(--surface-border);
 	}
 
 	.btn-outline:hover {
-		border-color: var(--cyan);
-		color: var(--cyan) !important;
+		border-color: var(--accent);
+		color: var(--accent) !important;
 		text-decoration: none;
 	}
 
@@ -394,7 +394,7 @@ const experiencia = experiences.map((e) => ({
 		margin: 0 auto 32px;
 		padding: 0 24px;
 		font-family: var(--body);
-		color: var(--text-dim);
+		color: var(--muted);
 		font-size: 0.95rem;
 		text-align: center;
 	}
@@ -450,8 +450,8 @@ const experiencia = experiences.map((e) => ({
 
 	.pilar,
 	.exp-card {
-		background: var(--panel);
-		border: 1px solid var(--panel-border);
+		background: var(--surface);
+		border: 1px solid var(--surface-border);
 		border-radius: var(--radius);
 		padding: 20px;
 		font-family: var(--body);
@@ -472,7 +472,7 @@ const experiencia = experiences.map((e) => ({
 	}
 
 	.pilar-text {
-		color: var(--text-dim);
+		color: var(--muted);
 		font-size: 0.88rem;
 		margin: 0;
 	}
@@ -489,7 +489,7 @@ const experiencia = experiences.map((e) => ({
 		height: auto;
 		display: block;
 		border-radius: 14px;
-		border: 1px solid var(--panel-border);
+		border: 1px solid var(--surface-border);
 	}
 
 	.decisoes-list {
@@ -519,7 +519,7 @@ const experiencia = experiences.map((e) => ({
 		margin: 0;
 		font-family: var(--body);
 		font-size: 0.92rem;
-		color: var(--text-dim);
+		color: var(--muted);
 	}
 
 	.decisao-grid .decisao-label {
@@ -543,14 +543,14 @@ const experiencia = experiences.map((e) => ({
 	}
 
 	.exp-cargo {
-		color: var(--cyan);
+		color: var(--accent);
 		font-weight: 700;
 		margin-top: 4px !important;
 	}
 
 	.exp-periodo,
 	.exp-antes {
-		color: var(--text-dim);
+		color: var(--muted);
 		font-size: 0.85rem;
 		margin-top: 6px !important;
 	}
@@ -563,7 +563,7 @@ const experiencia = experiences.map((e) => ({
 		display: flex;
 		flex-direction: column;
 		text-decoration: none;
-		border: 1px solid var(--panel-border);
+		border: 1px solid var(--surface-border);
 		border-radius: 14px;
 		overflow: hidden;
 		background: var(--bg);
@@ -586,7 +586,7 @@ const experiencia = experiences.map((e) => ({
 		padding: 14px 16px 18px;
 		font-family: var(--body);
 		font-size: 0.9rem;
-		color: var(--text-dim);
+		color: var(--muted);
 	}
 
 	.ferramenta-body p {
