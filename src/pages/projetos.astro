@@ -2,9 +2,6 @@
 import Icon from '../presentation/components/Icon.astro';
 import RetroLayout from '../layouts/RetroLayout.astro';
 import SiteFooter from '../presentation/components/SiteFooter.astro';
-import PortfolioGrid from '../presentation/components/PortfolioGrid.astro';
-import { GetPortfolioProjects } from '../domain/usecases/GetPortfolioProjects';
-import { PortfolioProjectRepository } from '../data/repositories/PortfolioProjectRepository';
 import { PagesConfigRepository } from '../data/repositories/PagesConfigRepository';
 import ferramentas from '../data/sources/ferramentas.json';
 
@@ -12,30 +9,38 @@ if (!new PagesConfigRepository().isEnabled('projetos')) {
 	return Astro.redirect('/', 302);
 }
 
-const projects = await new GetPortfolioProjects(new PortfolioProjectRepository()).execute();
-
 const WHATSAPP_URL =
 	'https://wa.me/553198953514?text=Ol%C3%A1%20Nathan%2C%20vim%20pelo%20seu%20portf%C3%B3lio%20e%20quero%20conversar%20sobre%20um%20projeto.';
 ---
 
 <RetroLayout
-	title="Projetos · Nathan Amorim"
-	description="Sistemas, SaaS e sites que já desenvolvi: qual era o problema de cada um, o que eu fiz e o resultado na prática."
+	title="Skills e Forge SDD · Nathan Amorim"
+	description="Skills de IA abertas para Claude Code e o Forge SDD, o método que organiza o trabalho com IA."
 	chromeTitle="projetos"
 >
 	<header class="index-hero">
-		<p class="eyebrow">Projetos</p>
-		<h1>Cada projeto aqui começou com uma pergunta simples<span class="cursor">&nbsp;</span></h1>
+		<p class="eyebrow">Skills e método</p>
+		<h1>Ferramentas abertas para trabalhar com IA<span class="cursor">&nbsp;</span></h1>
 		<p>
-			É simples assim: qual é o problema, e como a gente resolve isso? Foi essa pergunta que guiou
-			cada um dos projetos abaixo, de sistemas que uso todo santo dia até as skills de IA abertas que
-			criei pra trabalhar com o Claude. Sem enrolação técnica: pra cada um, conto qual era a dor, o que eu fiz e o que
-			mudou na prática.
+			Skills para o Claude Code e o Forge SDD, o método que organiza tudo isso. Tudo aberto, e qualquer
+			pessoa pode usar.
 		</p>
 	</header>
 
-	<section class="portfolio-section">
-		<PortfolioGrid projects={projects} />
+	<section class="forge-section" id="forge">
+		<p class="eyebrow" style="text-align: center;">Metodologia · open source</p>
+		<h2 class="section-title">Forge SDD: o método por trás das skills</h2>
+		<p class="section-lead">
+			O Forge SDD organiza o trabalho com IA em três sessões: Discovery, Builder e Reviewer. Separa o que
+			é regra fixa do projeto, o que é ideia nova e o que já foi feito, e dá comandos prontos para cada etapa.
+		</p>
+		<div class="forge-card">
+			<img src="/images/projetos/forge-sdd.svg" alt="forge-sdd: seu time de IA, com método" width="1280" height="420" loading="lazy" />
+		</div>
+		<div class="footer-actions">
+			<a class="btn-primary" href="https://forge-sdd.org" target="_blank" rel="noopener"><Icon name="link" size={16} /> Conhecer o Forge SDD</a>
+			<a class="btn-outline" href="https://github.com/nathanramorim/forge-sdd" target="_blank" rel="noopener"><Icon name="code" size={16} /> Ver no GitHub</a>
+		</div>
 	</section>
 
 	<section class="ferramentas-section" id="ferramentas">
@@ -194,6 +199,26 @@ const WHATSAPP_URL =
 		.ferramentas-grid {
 			grid-template-columns: 1fr;
 		}
+	}
+
+	.forge-section {
+		max-width: 1080px;
+		margin: 0 auto;
+		padding: 72px 24px 0;
+		text-align: center;
+	}
+
+	.forge-card {
+		margin: 32px auto 0;
+		border: 1px solid var(--panel-border);
+		border-radius: 14px;
+		overflow: hidden;
+	}
+
+	.forge-card img {
+		display: block;
+		width: 100%;
+		height: auto;
 	}
 
 	.portfolio-section {
