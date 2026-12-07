@@ -60,8 +60,9 @@ ferramentas, blog e podcast.
    central. Ajustar o perfil é uma entrega separada, fora deste repositório.
 5. **Forma.** Novo design system com a paleta e o avatar atuais, transições no
    estilo da Busize e alternância de tema claro/escuro.
-6. **Biblioteca de estudo.** Link no site para um endereço próprio, publicado
-   no Cloudflare Pages e protegido por login (Cloudflare Access). O site deixa
+6. **Biblioteca de estudo.** Link no site para `estudos.nathanramorim.com`,
+   publicado pelo próprio repositório da Biblioteca no Cloudflare Pages e
+   protegido por login (Cloudflare Access). O site deixa
    claro que o acesso é restrito.
 
 ## 5. Fora de escopo
@@ -78,7 +79,7 @@ ferramentas, blog e podcast.
 | Confundir o visitante sobre Nathan × Busize | Nathan é a pessoa e o método; Busize é onde contratar. Um bloco só, com um CTA claro |
 | O design system da Busize puxar a identidade para teal/escuro e o site perder a cara própria | Usar a estrutura e os componentes do DS com os tokens de cor atuais (azul, fundo claro) |
 | Tema escuro mal feito (contraste, imagens SVG com fundo branco) | Critérios de contraste e revisão das imagens em `criteria-05` |
-| Biblioteca exposta sem login por erro de configuração | Access configurado antes do primeiro deploy, com teste de acesso anônimo bloqueado |
+| Link da Biblioteca levar a página quebrada ou sem login | Publicar o link só depois que `estudos.nathanramorim.com` estiver no ar com o Access |
 
 ## 7. Perguntas em aberto (para o usuário)
 1. **"Resource AI"**: não achei nada com esse nome. O único design system nos
@@ -86,7 +87,7 @@ ferramentas, blog e podcast.
 2. **Tipografia**: o DS usa Geist (e Geist Mono). O site usa Montserrat. Trocar
    para Geist ou manter Montserrat? Pela regra de "manter as cores", minha
    leitura é que a fonte pode mudar, mas preciso confirmar.
-3. **Endereço da Biblioteca**: subdomínio (ex.: `biblioteca.nathanramorim.com`)
-   ou outro domínio? Quem tem acesso: só você, ou uma lista de e-mails?
+3. ~~Endereço da Biblioteca~~ **Resolvido:** `estudos.nathanramorim.com`.
+   A publicação e o acesso ficam com o repositório `biblioteca-estudo`.
 4. **Frase central**: quer propor a sua, ou que eu proponha 2 ou 3 opções
    na feature de conteúdo?

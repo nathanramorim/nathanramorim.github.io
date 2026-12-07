@@ -12,7 +12,7 @@ Seis frentes independentes, cada uma vira uma feature (ver §8):
 | C | Tema claro/escuro com alternância | `RetroLayout.astro`, `global.css`, imagens em `public/images/` |
 | D | Transições no estilo Busize | `RetroLayout.astro` (script), `global.css` |
 | E | Ferramentas abertas: novos itens | `src/data/sources/ferramentas.json`, `public/images/ferramentas/` |
-| F | Biblioteca de estudo (privada) | Infra Cloudflare (Pages + Access + DNS) e link no site |
+| F | Biblioteca de estudo (privada) | Só o link no site; publicação fica no repo `biblioteca-estudo` |
 
 ## 2. Restrições
 - **Constituição precisa mudar antes de C.** A Regra 4 e "Dark mode do
@@ -126,19 +126,15 @@ são skill ou plugin e têm banner no README:
   seção, e na meta description da home quando fizer sentido.
 
 ### F · Biblioteca de estudo
-- Repositório `biblioteca-estudo` (Astro 7 + Starlight, privado) publicado no
-  **Cloudflare Pages**, conta "Nathan Amorim".
-- Endereço proposto: `biblioteca.nathanramorim.com` (CNAME para o
-  `*.pages.dev`), a confirmar.
-- **Cloudflare Access** (Zero Trust) com aplicação self-hosted cobrindo o
-  subdomínio **e** o `*.pages.dev` do projeto (senão o endereço do Pages fica
-  aberto). Política: lista de e-mails permitidos, login por código de uso
-  único (One-time PIN) ou Google.
-- O token DNS atual (`~/.cf-dns-token`) só cria o CNAME. Pages e Access exigem
-  um token com permissão de Pages e Zero Trust, ou a configuração feita no
-  painel.
-- No site: link "Biblioteca de estudo" (nav ou rodapé), com indicação de acesso
-  restrito ("com login").
+- Endereço definido: **`estudos.nathanramorim.com`**.
+- **Publicação, DNS e Cloudflare Access ficam com o repositório
+  `biblioteca-estudo`** (decisão do usuário, já delegada à sessão dele). Este
+  repositório não configura infraestrutura da Biblioteca.
+- Aqui entra só o link "Biblioteca de estudo" (nav ou rodapé) para
+  `https://estudos.nathanramorim.com`, com indicação de acesso restrito
+  ("com login"). A URL fica em `src/data/sources/` (Regra 5), não hardcoded.
+- O link só é publicado depois que o endereço responder com o login do Access,
+  para não levar o visitante a uma página quebrada.
 
 ## 4. Visão C4 · Contexto
 ```mermaid
@@ -147,7 +143,7 @@ title Ecossistema nathanramorim.com
 Person(visitante, "Visitante", "Decisor, líder técnico ou comunidade")
 Person(leitor, "Leitor autorizado", "Nathan e convidados")
 System(site, "nathanramorim.com", "Site pessoal estático: método, experiência, ferramentas, podcast, blog")
-System(biblio, "biblioteca.nathanramorim.com", "Biblioteca de estudo, privada")
+System(biblio, "estudos.nathanramorim.com", "Biblioteca de estudo, privada")
 System_Ext(busize, "busize.com.br", "Serviço: diagnóstico, mentoria, desenvolvimento")
 System_Ext(github, "GitHub", "Perfil, ferramentas abertas, hospedagem do site")
 System_Ext(whats, "WhatsApp", "Contato principal")
@@ -205,8 +201,8 @@ Rel(repo, ghp, "Deploy")
       calculado.
 - [ ] A seção é apresentada como "Skills de IA", com lead para leigos e um chip
       de tipo em cada card.
-- [ ] `biblioteca.nathanramorim.com` sem login redireciona para o Access. O
-      `*.pages.dev` do projeto também é bloqueado.
+- [ ] Link para `estudos.nathanramorim.com` no site, com aviso de acesso
+      restrito, publicado só depois que o endereço estiver no ar.
 - [ ] `constitution.md` atualizada: tema claro/escuro, tokens, regra de
       movimento.
 - [ ] `npm run build` sem erro. Lighthouse de acessibilidade ≥ 95 nos dois
@@ -218,7 +214,6 @@ Rel(repo, ghp, "Deploy")
 | FOUC do tema | Script inline bloqueante no `<head>` |
 | `backdrop-filter` e `blur` pesados em celular fraco | Aplicar só em poucos elementos; desligar com reduced-motion |
 | Migração de tokens quebra estilos scoped espalhados | Aliases temporários dos nomes antigos e remoção só no fim |
-| `*.pages.dev` aberto mesmo com Access no subdomínio | Incluir os dois hostnames na aplicação do Access |
 | SVGs de terceiros (banners) ilegíveis no escuro | Moldura clara nos banners |
 
 ## 8. Handoff para `/nova-feature`
@@ -232,5 +227,6 @@ Ordem sugerida (E e F são independentes e podem ir antes):
 4. **feat-22 · transicoes**: frente D. Depende da 21 (variantes por tema).
 5. **feat-23 · mensagem-metodo-busize**: frente A. Conteúdo, pode correr em
    paralelo à 20 se o texto for aprovado antes.
-6. **feat-24 · biblioteca-access**: frente F. Infra Cloudflare e link no site.
-   Depende do endereço e da lista de acesso.
+6. **feat-24 · link-biblioteca**: frente F. Só o link no site. Depende de
+   `estudos.nathanramorim.com` estar no ar (responsabilidade do repo
+   `biblioteca-estudo`).
