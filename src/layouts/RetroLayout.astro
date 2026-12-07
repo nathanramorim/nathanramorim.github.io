@@ -88,6 +88,69 @@ const WHATSAPP_URL =
 			</svg>
 		</a>
 		<script>
+			const reduzirMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+			const conteudo = document.getElementById('main-content');
+			const barra = document.querySelector('.chrome');
+			if (barra) {
+				const atualizarBarra = () => barra.classList.toggle('at-top', window.scrollY < 8);
+				atualizarBarra();
+				window.addEventListener('scroll', atualizarBarra, { passive: true });
+			}
+			if (conteudo && !reduzirMovimento && 'IntersectionObserver' in window) {
+				const secoes = [...conteudo.children].filter((el) => el.tagName === 'SECTION');
+				const fundos = [];
+				document.documentElement.classList.add('rv-on');
+				secoes.forEach((sec) => {
+					const rotulo = sec.dataset.rvBg;
+					if (rotulo) {
+						const grade = document.createElement('div');
+						grade.className = 'rv-grid';
+						grade.setAttribute('aria-hidden', 'true');
+						sec.prepend(grade);
+						const fundo = document.createElement('div');
+						fundo.className = 'rv-bg';
+						fundo.setAttribute('aria-hidden', 'true');
+						fundo.textContent = rotulo;
+						sec.prepend(fundo);
+						fundos.push([sec, fundo]);
+					}
+					[...sec.children]
+						.filter((el) => !el.classList.contains('rv-bg') && !el.classList.contains('rv-grid'))
+						.forEach((el, i) => {
+							el.classList.add('rv-item');
+							el.style.setProperty('--i', String(Math.min(i, 5)));
+						});
+				});
+				const observador = new IntersectionObserver(
+					(entradas) => entradas.forEach((e) => {
+						if (e.isIntersecting) {
+							e.target.classList.add('is-in');
+							observador.unobserve(e.target);
+						}
+					}),
+					{ threshold: 0.12, rootMargin: '0px 0px -6% 0px' }
+				);
+				document.querySelectorAll('.rv-item').forEach((el) => observador.observe(el));
+				let ticking = false;
+				const paralaxe = () => {
+					ticking = false;
+					const vh = window.innerHeight;
+					fundos.forEach(([sec, fundo]) => {
+						const r = sec.getBoundingClientRect();
+						if (r.bottom < 0 || r.top > vh) return;
+						fundo.style.setProperty('--py', ((vh / 2 - (r.top + r.height / 2)) * 0.18).toFixed(1));
+					});
+				};
+				window.addEventListener('scroll', () => {
+					if (!ticking) {
+						ticking = true;
+						requestAnimationFrame(paralaxe);
+					}
+				}, { passive: true });
+				paralaxe();
+			}
+		</script>
+		<script>
 			const botaoTema = document.getElementById('tema-toggle');
 			function aplicarTema(t) {
 				document.documentElement.setAttribute('data-theme', t);
