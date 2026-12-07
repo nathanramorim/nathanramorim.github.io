@@ -8,10 +8,10 @@ Fase 15 (Portfólio de Projetos)                      [x] done — publicado no 
 ```
 
 ## Features ativas
-Nenhuma. `feat-19-skills-de-ia` pronta (PR aberto).
+`feat-20-tokens-design-system` (branch `feat/tokens-design-system`), pronta, aguardando merge.
 
 ## Próximo passo
-feat-20 (tokens do DS pessoal) ou feat-23 (mensagem), conforme `criteria-05` §8.
+feat-21 (tema escuro) depois da feat-20 merged.
 **Bloqueios:** frase central (pergunta 4 do discovery-05).
 
 ## Handoff da última sessão

@@ -1,19 +1,34 @@
 :root{
   color-scheme:light only;
+
+  /* Tokens semânticos (nomes do design system pessoal, resources-ia/nathan-amorim).
+     Tema claro: valores atuais da paleta do site. O tema escuro entra na feat-21. */
   --bg:#ffffff;
-  --panel:#f6f8fb;
-  --panel-border:#e4e9f0;
-  --panel-border-strong:#bfd3f5;
+  --surface:#f6f8fb;
+  --surface-border:#e4e9f0;
+  --surface-border-strong:#bfd3f5;
   --text:#0f172a;
-  --text-dim:#5b6675;
-  --cyan:#2563eb;
-  --green:#1d4ed8;
+  --muted:#5b6675;
+  --accent:#2563eb;
+  --accent2:#1d4ed8;
+  --success:#15803d;
+  --danger:#dc2626;
   --amber:#d97706;
-  --red:#dc2626;
-  --pixel:'Montserrat', sans-serif;
-  --mono:'Montserrat', sans-serif;
-  --body:'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --title:'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --body:'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono:'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --pixel:var(--title);
   --radius:12px;
+
+  /* Aliases dos nomes antigos, mantidos durante a migração. Remover ao fim da feat-21. */
+  --panel:var(--surface);
+  --panel-border:var(--surface-border);
+  --panel-border-strong:var(--surface-border-strong);
+  --text-dim:var(--muted);
+  --cyan:var(--accent);
+  --green:var(--accent2);
+  --red:var(--danger);
 }
 
 *{box-sizing:border-box;}
