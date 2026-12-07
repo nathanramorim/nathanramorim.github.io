@@ -4,6 +4,7 @@ import RetroLayout from '../layouts/RetroLayout.astro';
 import Avatar from '../presentation/components/Avatar.astro';
 import FeaturedPosts from '../presentation/components/FeaturedPosts.astro';
 import SiteFooter from '../presentation/components/SiteFooter.astro';
+import EstudeComigo from '../presentation/components/EstudeComigo.astro';
 import { GetFeaturedPosts } from '../domain/usecases/GetFeaturedPosts';
 import decisoes from '../data/sources/decisoes.json';
 import ferramentas from '../data/sources/ferramentas.json';
@@ -214,16 +215,18 @@ const experiencia = experiences.map((e) => ({
 
 	<section class="footer-cta">
 		<p class="eyebrow" style="text-align: center;">Vamos conversar?</p>
-		<h2 class="section-title">Tem um problema que precisa virar sistema?</h2>
+		<h2 class="section-title">Tem um problema de negócio que pede método?</h2>
 		<p class="section-lead">
-			Se você tem um projeto em mente, um sistema que precisa evoluir ou um processo que está
-			consumindo tempo da sua equipe, me chama.
+			Se você tem um desafio em mente, um processo que consome o tempo da sua equipe ou uma decisão
+			de tecnologia para tomar, me chama. A gente começa pelo problema.
 		</p>
 		<div class="footer-actions">
 			<a class="btn-primary" href={WHATSAPP_URL} target="_blank" rel="noopener"><Icon name="message" size={16} /> Falar no WhatsApp</a>
 			<a class="btn-outline" href="https://www.linkedin.com/in/nathanramorim/" target="_blank" rel="noopener"><Icon name="link" size={16} /> LinkedIn</a>
 		</div>
 	</section>
+
+	<EstudeComigo />
 
 	<SiteFooter />
 </RetroLayout>
@@ -357,46 +360,6 @@ const experiencia = experiences.map((e) => ({
 		margin-top: 20px;
 	}
 
-	.btn-primary,
-	.btn-outline {
-		display: inline-flex;
-		align-items: center;
-		gap: 8px;
-		font-family: var(--body);
-		font-size: 0.88rem;
-		font-weight: 700;
-		padding: 12px 22px;
-		border-radius: 10px;
-		border: 1px solid transparent;
-	}
-
-	.btn-primary {
-		background: var(--accent);
-		color: var(--on-accent) !important;
-	}
-
-	.btn-primary:hover {
-		background: var(--accent2);
-		text-decoration: none;
-	}
-
-	.btn-outline {
-		background: var(--glass-bg);
-		color: var(--text) !important;
-		border-color: var(--glass-border);
-		border-radius: 999px;
-		box-shadow: var(--glass-shadow);
-		-webkit-backdrop-filter: blur(14px);
-		backdrop-filter: blur(14px);
-	}
-
-	.btn-outline:hover {
-		border-color: var(--accent);
-		color: var(--accent) !important;
-		text-decoration: none;
-	}
-
-
 	.section-title {
 		max-width: 760px;
 		margin: 0 auto 12px;
@@ -424,12 +387,6 @@ const experiencia = experiences.map((e) => ({
 		padding: 72px 0;
 	}
 
-	.footer-actions {
-		display: flex;
-		justify-content: center;
-		gap: 12px;
-		flex-wrap: wrap;
-	}
 
 	.blog-section {
 		padding: 72px 0;

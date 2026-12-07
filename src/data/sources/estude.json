@@ -1,0 +1,28 @@
+{
+  "eyebrow": "Biblioteca de estudo",
+  "titulo": "Estude e consulte quando precisar",
+  "lead": "Os conhecimentos que uso nos projetos, organizados por tema. Leitura no celular, no iPad ou no computador.",
+  "assuntos": [
+    {
+      "titulo": "Princípios",
+      "texto": "Clean Architecture, DDD, SOLID e segurança por design.",
+      "imagem": "/images/biblioteca/principios.svg"
+    },
+    {
+      "titulo": "Padrões de arquitetura",
+      "texto": "CQRS, event-driven, idempotência e monolito modular.",
+      "imagem": "/images/biblioteca/padroes-arquiteturais.svg"
+    },
+    {
+      "titulo": "Padrões de projeto",
+      "texto": "Criacionais, estruturais e comportamentais, com quando usar cada um.",
+      "imagem": "/images/biblioteca/padroes-de-projeto.svg"
+    },
+    {
+      "titulo": "Stacks e plataformas",
+      "texto": "Next.js, Python, Go, AWS, Vercel e Supabase, com as decisões de cada uma.",
+      "imagem": "/images/biblioteca/stacks-plataformas.svg"
+    }
+  ],
+  "ctaWhatsapp": "Quero estudar contigo"
+}
