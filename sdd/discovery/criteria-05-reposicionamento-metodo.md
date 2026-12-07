@@ -114,6 +114,16 @@ são skill ou plugin e têm banner no README:
 - O stat "4 Ferramentas abertas" do hero passa a ser **calculado** a partir de
   `ferramentas.json` + 1 (Forge SDD), em vez de número fixo. Com isso, fica 9.
 - O texto da seção ("três plugins abertos") também deixa de ser fixo.
+- **Nova chamada da seção: skills de IA.** O termo "skill do Claude" está em
+  alta, e a seção passa a falar a língua de quem procura isso. Eyebrow "Skills
+  de IA · abertas", título com a ideia de "habilidades prontas que o Claude
+  aprende e que facilitam o dia a dia" (texto final na feature) e um lead
+  curto explicando o que é uma skill para quem é leigo. Cada card ganha um
+  chip com o tipo (`Skill`, `Plugin Claude Code`, `agy`) e uma frase do
+  problema que resolve, no estilo da tabela do perfil do GitHub. O Forge SDD
+  continua à parte, como a metodologia que sustenta as skills.
+- SEO: usar "skills para Claude Code" e "skills de IA" no título e no lead da
+  seção, e na meta description da home quando fizer sentido.
 
 ### F · Biblioteca de estudo
 - Repositório `biblioteca-estudo` (Astro 7 + Starlight, privado) publicado no
@@ -193,6 +203,8 @@ Rel(repo, ghp, "Deploy")
       conteúdo aparece sem JS.
 - [ ] 5 ferramentas novas na seção, com banner do README. O contador do hero é
       calculado.
+- [ ] A seção é apresentada como "Skills de IA", com lead para leigos e um chip
+      de tipo em cada card.
 - [ ] `biblioteca.nathanramorim.com` sem login redireciona para o Access. O
       `*.pages.dev` do projeto também é bloqueado.
 - [ ] `constitution.md` atualizada: tema claro/escuro, tokens, regra de
@@ -212,7 +224,7 @@ Rel(repo, ghp, "Deploy")
 ## 8. Handoff para `/nova-feature`
 Ordem sugerida (E e F são independentes e podem ir antes):
 
-1. **feat-19 · ferramentas-novas**: frente E. Pequena, sem dependência.
+1. **feat-19 · skills-de-ia**: frente E (5 ferramentas novas + chamada "Skills de IA"). Pequena, sem dependência.
 2. **feat-20 · tokens-design-system**: frente B (tokens e componentes, ainda
    só no tema claro). Depende da resposta sobre "Resource AI" e da fonte.
 3. **feat-21 · tema-claro-escuro**: frente C. Depende da 20; atualiza a

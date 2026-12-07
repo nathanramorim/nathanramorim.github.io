@@ -11,7 +11,7 @@ Fase 15 (Portfólio de Projetos)                      [x] done — publicado no 
 Nenhuma. Discovery 05 (reposicionamento: método + Busize, DS, tema claro/escuro, transições, ferramentas novas, Biblioteca com Access) aguardando respostas.
 
 ## Próximo passo
-Responder as 4 perguntas do `discovery-05` e abrir `feat-19-ferramentas-novas` via /nova-feature.
+Responder as 4 perguntas do `discovery-05` e abrir `feat-19-skills-de-ia` via /nova-feature.
 **Bloqueios:** confirmar o DS ("Resource AI"), a fonte e o endereço da Biblioteca.
 
 ## Handoff da última sessão
