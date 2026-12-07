@@ -8,7 +8,7 @@ Fase 15 (Portfólio de Projetos)                      [x] done — publicado no 
 ```
 
 ## Features ativas
-Nenhuma. Discovery 05 (reposicionamento: método + Busize, DS, tema claro/escuro, transições, ferramentas novas, Biblioteca com Access) aguardando respostas.
+`feat-19-skills-de-ia` (branch `feat/skills-de-ia`), em andamento.
 
 ## Próximo passo
 Responder as 4 perguntas do `discovery-05` e abrir `feat-19-skills-de-ia` via /nova-feature.
