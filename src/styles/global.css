@@ -156,6 +156,20 @@ main{
   border-color:rgba(255,255,255,.2) !important;
 }
 
+/* padrão: chip (rótulo curto de tipo ou categoria, ex. tipo de skill) */
+.chip{
+  display:inline-block;
+  background:var(--panel);
+  border:1px solid var(--panel-border);
+  color:var(--text);
+  font-family:var(--body);
+  font-size:0.78rem;
+  font-weight:600;
+  line-height:1.4;
+  padding:5px 12px;
+  border-radius:8px;
+}
+
 h1.post-title{
   font-family:var(--pixel);
   font-weight:800;

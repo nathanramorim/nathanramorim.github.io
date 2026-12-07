@@ -8,10 +8,10 @@ Fase 15 (Portfólio de Projetos)                      [x] done — publicado no 
 ```
 
 ## Features ativas
-`feat-19-skills-de-ia` (branch `feat/skills-de-ia`), em andamento.
+Nenhuma. `feat-19-skills-de-ia` pronta (PR aberto).
 
 ## Próximo passo
-Responder as 4 perguntas do `discovery-05` e abrir `feat-19-skills-de-ia` via /nova-feature.
+feat-20 (tokens do DS pessoal) ou feat-23 (mensagem), conforme `criteria-05` §8.
 **Bloqueios:** frase central (pergunta 4 do discovery-05).
 
 ## Handoff da última sessão

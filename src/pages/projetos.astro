@@ -27,8 +27,8 @@ const WHATSAPP_URL =
 		<h1>Cada projeto aqui começou com uma pergunta simples<span class="cursor">&nbsp;</span></h1>
 		<p>
 			É simples assim: qual é o problema, e como a gente resolve isso? Foi essa pergunta que guiou
-			cada um dos projetos abaixo, de sistemas que uso todo santo dia até ferramentas abertas que
-			criei pra trabalhar com IA. Sem enrolação técnica: pra cada um, conto qual era a dor, o que eu fiz e o que
+			cada um dos projetos abaixo, de sistemas que uso todo santo dia até as skills de IA abertas que
+			criei pra trabalhar com o Claude. Sem enrolação técnica: pra cada um, conto qual era a dor, o que eu fiz e o que
 			mudou na prática.
 		</p>
 	</header>
@@ -38,11 +38,13 @@ const WHATSAPP_URL =
 	</section>
 
 	<section class="ferramentas-section" id="ferramentas">
-		<p class="eyebrow" style="text-align: center;">Ferramentas abertas</p>
-		<h2 class="section-title">O que criei pra trabalhar com IA no dia a dia</h2>
+		<p class="eyebrow" style="text-align: center;">Skills de IA · abertas</p>
+		<h2 class="section-title">Skills para Claude Code que facilitam o dia a dia</h2>
 		<p class="section-lead">
-			Além do Forge SDD, três plugins abertos (open source) pra Claude Code e agy. Uso todos nos
-			meus projetos, e qualquer pessoa pode usar também.
+			Uma skill é uma habilidade pronta que você ensina ao Claude: em vez de explicar tudo de novo a
+			cada pedido, ele já sabe o caminho. Uso todas nos meus projetos, e qualquer pessoa pode usar
+			também, porque são abertas (open source). Por trás delas está o Forge SDD, a metodologia que
+			organiza o que a IA vai fazer.
 		</p>
 		<div class="ferramentas-grid">
 			{
@@ -50,6 +52,7 @@ const WHATSAPP_URL =
 					<a class="ferramenta" href={f.url} target="_blank" rel="noopener">
 						<img src={f.imagem} alt={`Banner do ${f.nome}`} loading="lazy" width="1280" height="420" />
 						<div class="ferramenta-body">
+							<div class="ferramenta-tipo"><span class="chip">{f.tipo}</span></div>
 							<h3>{f.nome}</h3>
 							<p class="ferramenta-frase">{f.frase}</p>
 							<p><strong>Problema:</strong> {f.problema}</p>
@@ -128,6 +131,10 @@ const WHATSAPP_URL =
 		font-weight: 800;
 		color: var(--text);
 		margin-bottom: 6px;
+	}
+
+	.ferramenta-tipo {
+		margin-bottom: 8px;
 	}
 
 	.ferramentas-grid {

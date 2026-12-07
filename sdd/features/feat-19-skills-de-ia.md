@@ -1,6 +1,6 @@
 # feat-19 · Skills de IA
 
-**Status:** todo
+**Status:** done (aguardando merge)
 **Branch:** `feat/skills-de-ia`
 **Origem:** `sdd/discovery/criteria-05-reposicionamento-metodo.md` §3 E
 
@@ -39,8 +39,8 @@ como **Skills de IA**, falando a língua de quem procura "skill do Claude".
 - Novo design system, tema escuro e transições (feat-20 a feat-22).
 
 ## Critérios de aceitação
-- [ ] 8 cards na seção, cada um com banner, chip de tipo e link para o repo.
-- [ ] O hero mostra 9, calculado a partir do JSON.
-- [ ] Nenhum "três"/"3" fixo no texto da seção, e nenhum travessão.
-- [ ] Banners carregam sem erro (`npm run build` e conferência visual).
-- [ ] Os chips não sobrescrevem o estilo de `.chip` (Regra 1).
+- [x] 8 cards na seção, cada um com banner, chip de tipo e link para o repo.
+- [x] O hero mostra 9, calculado a partir do JSON.
+- [x] Nenhum "três"/"3" fixo no texto da seção, e nenhum travessão.
+- [x] Banners carregam sem erro (`npm run build` e conferência visual).
+- [x] Os chips não sobrescrevem o estilo de `.chip` (Regra 1).

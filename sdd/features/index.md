@@ -34,4 +34,4 @@ main (feat-00 a feat-04 já mergeadas e em produção)
 | 16 | feat-16-blog-completo-forge-sdd-beta.md | feat/blog-completo-forge-sdd-beta | 16 | done |
 | 17 | feat-17-post-embeddings-fundamentos.md | feat/post-embeddings-fundamentos | 17 | done |
 | 18 | feat-18-alinhar-perfil-github.md | feat/alinhar-perfil-github | 18 | done |
-| 19 | feat-19-skills-de-ia.md | feat/skills-de-ia | 19 | in-progress |
+| 19 | feat-19-skills-de-ia.md | feat/skills-de-ia | 19 | done |
