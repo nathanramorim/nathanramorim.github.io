@@ -74,7 +74,7 @@
     "destaque": false,
     "image": "/images/projetos/forge-sdd.svg",
     "imageAlt": "Ilustração do terminal do Forge SDD, mostrando os comandos do fluxo de desenvolvimento guiado por IA",
-    "link": "https://forge-sdd.vercel.app",
+    "link": "https://forge-sdd.org",
     "linkLabel": "ver o site"
   }
 ]

@@ -2,9 +2,9 @@
   {
     "slug": "forge-sdd",
     "name": "Forge SDD",
-    "tagline": "Metodologia e contexto para desenvolvimento com IA",
-    "description": "Uma iniciativa focada em padronizar o desenvolvimento de software guiado por Inteligência Artificial (Spec-Driven Development). O projeto estrutura todo o contexto de regras e arquitetura para que assistentes de IA compreendam profundamente o repositório, garantindo entregas mais precisas. Acesse o site oficial para conferir na prática.",
-    "url": "https://forge-sdd.vercel.app",
+    "tagline": "Método para trabalhar com IA em software, com regras fixas no repositório",
+    "description": "Método de Spec-Driven Development para desenvolver software com IA sem perder o controle. Separa o que é regra fixa do projeto do que é trabalho do dia a dia e organiza o fluxo em papéis: o Discovery entende o problema, o Builder escreve o código e o Reviewer confere o resultado. Tudo fica no repositório, em arquivos que a IA lê, então cada entrega segue o mesmo padrão de arquitetura e documentação.",
+    "url": "https://forge-sdd.org",
     "highlights": [
       { "title": "Produtividade", "description": "Estrutura completa scaffoldada em segundos" },
       { "title": "Contexto para IA", "description": "Documentação legível por LLMs nativamente" },
