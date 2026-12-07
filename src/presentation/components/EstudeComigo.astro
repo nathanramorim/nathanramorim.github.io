@@ -1,0 +1,84 @@
+---
+import Icon from './Icon.astro';
+import estude from '../../data/sources/estude.json';
+
+const WHATSAPP_ESTUDO = 'https://wa.me/553198953514?text=Quero%20estudar%20contigo.';
+---
+
+<section class="estude-section" id="estude-comigo">
+	<p class="eyebrow" style="text-align: center;">Estude comigo</p>
+	<h2 class="section-title">{estude.titulo}</h2>
+	<p class="section-lead">{estude.lead}</p>
+
+	<div class="estude-grid">
+		{
+			estude.cards.map((c) => (
+				<div class="estude-card">
+					<div class="estude-icon"><Icon name={c.icon as 'compass'} size={22} /></div>
+					<p class="estude-titulo">{c.titulo}</p>
+					<p class="estude-texto">{c.texto}</p>
+				</div>
+			))
+		}
+	</div>
+
+	<div class="footer-actions" style="margin-top: 32px;">
+		<a class="btn-primary" href={WHATSAPP_ESTUDO} target="_blank" rel="noopener"><Icon name="message" size={16} /> {estude.ctaWhatsapp}</a>
+		<a class="btn-outline" href={estude.bibliotecaUrl} target="_blank" rel="noopener"><Icon name="briefcase" size={16} /> {estude.ctaBiblioteca}</a>
+	</div>
+</section>
+
+<style>
+	.estude-section {
+		max-width: 1080px;
+		margin: 0 auto;
+		padding: 72px 24px;
+		text-align: center;
+	}
+
+	.estude-grid {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 16px;
+		margin-top: 32px;
+		text-align: left;
+	}
+
+	.estude-card {
+		background: var(--panel);
+		border: 1px solid var(--panel-border);
+		border-radius: var(--radius);
+		padding: 20px;
+	}
+
+	.estude-icon {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 40px;
+		height: 40px;
+		border-radius: 10px;
+		background: var(--accent-soft, #dbeafe);
+		color: var(--cyan);
+		margin-bottom: 12px;
+	}
+
+	.estude-titulo {
+		font-weight: 700;
+		color: var(--text);
+		margin: 0 0 6px;
+	}
+
+	.estude-texto {
+		font-size: 0.9rem;
+		color: var(--muted, #5b6675);
+		margin: 0;
+		line-height: 1.5;
+	}
+
+	@media (max-width: 860px) {
+		.estude-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

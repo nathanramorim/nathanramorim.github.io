@@ -4,6 +4,7 @@ import RetroLayout from '../layouts/RetroLayout.astro';
 import Avatar from '../presentation/components/Avatar.astro';
 import FeaturedPosts from '../presentation/components/FeaturedPosts.astro';
 import SiteFooter from '../presentation/components/SiteFooter.astro';
+import EstudeComigo from '../presentation/components/EstudeComigo.astro';
 import { GetFeaturedPosts } from '../domain/usecases/GetFeaturedPosts';
 import decisoes from '../data/sources/decisoes.json';
 import ferramentas from '../data/sources/ferramentas.json';
@@ -225,6 +226,8 @@ const experiencia = experiences.map((e) => ({
 		</div>
 	</section>
 
+	<EstudeComigo />
+
 	<SiteFooter />
 </RetroLayout>
 
@@ -357,46 +360,6 @@ const experiencia = experiences.map((e) => ({
 		margin-top: 20px;
 	}
 
-	.btn-primary,
-	.btn-outline {
-		display: inline-flex;
-		align-items: center;
-		gap: 8px;
-		font-family: var(--body);
-		font-size: 0.88rem;
-		font-weight: 700;
-		padding: 12px 22px;
-		border-radius: 10px;
-		border: 1px solid transparent;
-	}
-
-	.btn-primary {
-		background: var(--accent);
-		color: var(--on-accent) !important;
-	}
-
-	.btn-primary:hover {
-		background: var(--accent2);
-		text-decoration: none;
-	}
-
-	.btn-outline {
-		background: var(--glass-bg);
-		color: var(--text) !important;
-		border-color: var(--glass-border);
-		border-radius: 999px;
-		box-shadow: var(--glass-shadow);
-		-webkit-backdrop-filter: blur(14px);
-		backdrop-filter: blur(14px);
-	}
-
-	.btn-outline:hover {
-		border-color: var(--accent);
-		color: var(--accent) !important;
-		text-decoration: none;
-	}
-
-
 	.section-title {
 		max-width: 760px;
 		margin: 0 auto 12px;
@@ -424,12 +387,6 @@ const experiencia = experiences.map((e) => ({
 		padding: 72px 0;
 	}
 
-	.footer-actions {
-		display: flex;
-		justify-content: center;
-		gap: 12px;
-		flex-wrap: wrap;
-	}
 
 	.blog-section {
 		padding: 72px 0;
