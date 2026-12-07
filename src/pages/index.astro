@@ -37,17 +37,18 @@ const experiencia = experiences.map((e) => ({
 
 <RetroLayout
 	title="Nathan Amorim · Arquiteto de Soluções e Tech Lead"
-	description="Arquiteto de Soluções e Tech Lead, com mais de 10 anos em desenvolvimento de software. Transformo problema de negócio em sistema funcionando, usando IA no jeito de entregar."
+	description="Arquiteto de Soluções e Tech Lead, com mais de 10 anos em desenvolvimento de software. Resolvo problema de negócio com método e conhecimento: entendo antes de decidir, decido com critério e só então construo, com IA no jeito de entregar."
 	chromeTitle="nathan-amorim"
 >
 	<header class="hero-grid">
 		<div class="hero-copy">
 			<p class="eyebrow">Arquiteto de Soluções · Tech Lead · Operação com IA</p>
-			<h1>Transformo problema de negócio em <span class="accent">sistema funcionando.</span><span class="cursor">&nbsp;</span></h1>
+			<h1>Resolvo problema de negócio com <span class="accent">método e conhecimento.</span><span class="cursor">&nbsp;</span></h1>
 			<p>
 				Sou o Nathan Amorim, arquiteto de soluções e tech lead na DTI Digital e fundador da Busize.
-				Meu foco não é a linguagem: é entregar resultado sem surpresa. Primeiro escrevo o que vai
-				ser feito, os agentes de IA fazem o trabalho repetitivo e as pessoas decidem o que importa.
+				Entendo o problema antes de decidir, decido com critério e só então construo. Sistema é
+				uma das saídas possíveis, não a única. Com IA no jeito de entregar, os agentes fazem o
+				trabalho repetitivo e as pessoas decidem o que importa.
 			</p>
 			<div class="hero-actions">
 				<a class="btn-primary" href={WHATSAPP_URL} target="_blank" rel="noopener"><Icon name="message" size={16} /> Conversar sobre um projeto</a>
@@ -67,6 +68,18 @@ const experiencia = experiences.map((e) => ({
 			</div>
 		</div>
 	</header>
+
+	<section class="busize-section" id="busize">
+		<p class="eyebrow" style="text-align: center;">Busize</p>
+		<h2 class="section-title">Quando o método vira serviço</h2>
+		<p class="section-lead">
+			Na Busize, conduzo diagnóstico, mentoria e, quando faz sentido, desenvolvimento. Começa pelo
+			problema, não pela ferramenta. Se a melhor saída não for construir nada, eu digo.
+		</p>
+		<div class="hero-actions" style="justify-content: center; margin-top: 24px;">
+			<a class="btn-primary" href="https://busize.com.br" target="_blank" rel="noopener">Conhecer a Busize</a>
+		</div>
+	</section>
 
 	<section class="pilares-section">
 		<div class="pilares-grid">
@@ -643,5 +656,11 @@ const experiencia = experiences.map((e) => ({
 		.podcasts-grid {
 			grid-template-columns: 1fr;
 		}
+	}
+	.busize-section {
+		max-width: 760px;
+		margin: 0 auto;
+		padding: 72px 24px 0;
+		text-align: center;
 	}
 </style>
