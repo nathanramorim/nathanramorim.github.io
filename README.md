@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="docs/banner.svg" alt="nathanramorim.github.io: curriculo e portfolio pessoal" width="100%">
+  <img src="docs/banner.svg" alt="nathanramorim.com: curriculo e portfolio pessoal" width="100%">
 </p>
 
 <p align="center">
   <a href="https://github.com/nathanramorim/nathanramorim.github.io/releases"><img alt="versão" src="https://img.shields.io/github/v/tag/nathanramorim/nathanramorim.github.io?label=vers%C3%A3o&color=2563eb"></a>
   <img alt="Astro" src="https://img.shields.io/badge/Astro-static-2563eb">
-  <img alt="site" src="https://img.shields.io/badge/site-nathanramorim.github.io-16a34a">
+  <img alt="site" src="https://img.shields.io/badge/site-nathanramorim.com-16a34a">
 </p>
 
 <h3 align="center">Currículo e portfólio pessoal.<br>Site estático em Astro, publicado no GitHub Pages.</h3>
