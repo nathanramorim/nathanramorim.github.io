@@ -51,9 +51,9 @@ const { experiences } = Astro.props;
 	}
 
 	.company-group {
-		border: 1px solid var(--panel-border);
+		border: 1px solid var(--surface-border);
 		border-radius: var(--radius);
-		background: var(--panel);
+		background: var(--surface);
 		padding: 20px 22px;
 		margin-bottom: 20px;
 	}
@@ -65,7 +65,7 @@ const { experiences } = Astro.props;
 		flex-wrap: wrap;
 		margin-bottom: 16px;
 		padding-bottom: 12px;
-		border-bottom: 1px solid var(--panel-border);
+		border-bottom: 1px solid var(--surface-border);
 	}
 
 	.company-name {
@@ -79,7 +79,7 @@ const { experiences } = Astro.props;
 	.company-tenure {
 		font-family: var(--mono);
 		font-size: 11px;
-		color: var(--text-dim);
+		color: var(--muted);
 	}
 
 	.role-item {
@@ -109,8 +109,8 @@ const { experiences } = Astro.props;
 	.role-badge {
 		font-family: var(--mono);
 		font-size: 9px;
-		color: var(--green);
-		border: 1px solid var(--panel-border-strong);
+		color: var(--accent2);
+		border: 1px solid var(--surface-border-strong);
 		border-radius: var(--radius);
 		padding: 2px 6px;
 		margin-left: 8px;
@@ -119,20 +119,20 @@ const { experiences } = Astro.props;
 	.role-period {
 		font-family: var(--mono);
 		font-size: 12px;
-		color: var(--text-dim);
+		color: var(--muted);
 	}
 
 	.role-company-detail {
 		font-family: var(--mono);
 		font-size: 12px;
-		color: var(--green);
+		color: var(--accent2);
 		margin: 0 0 6px;
 	}
 
 	.role-description {
 		font-family: var(--body);
 		font-size: 14px;
-		color: var(--text-dim);
+		color: var(--muted);
 		line-height: 1.65;
 		margin: 0 0 10px;
 	}

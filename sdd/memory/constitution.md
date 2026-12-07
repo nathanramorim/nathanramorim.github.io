@@ -20,7 +20,7 @@ técnico.
 ## Decisões resolvidas
 | Decisão | Resolução |
 |---------|-----------|
-| Tema visual | Claro, fundo branco, azul (`--cyan:#2563eb`) como cor primária, Montserrat como única família tipográfica |
+| Tema visual | Claro (padrão) e escuro, ambos com tokens semânticos do design system pessoal (`resources-ia/design-systems/nathan-amorim`). Claro: fundo branco, `--accent:#2563eb`. Escuro: `--bg:#0d0f14`, `--accent:#4f8ef7`. Tipografia Inter e JetBrains Mono (feat-20) |
 | Estrutura de conteúdo | Página única (home) com todas as seções, incluindo currículo completo, em vez de espalhar por várias páginas — `/cv` existe à parte só para impressão/PDF, reaproveitando o mesmo componente `ResumeSection` |
 | Contato principal | WhatsApp (`wa.me/553198953514`) via CTA no hero, banner, footer e bolha flutuante — não formulário |
 
@@ -77,12 +77,20 @@ técnico.
   desligada/religada no futuro, seguir esse mesmo padrão em vez de
   inventar um mecanismo novo.
 
-### Dark mode do navegador
-- O site é light-only por design. `color-scheme: light only` está declarado
-  via `<meta>` (`RetroLayout.astro`) e CSS (`:root` em `global.css`) para
-  evitar que o dark mode automático do navegador (Chrome/Edge "Auto Dark
-  Mode", extensões como Dark Reader) escureça seletivamente seções sem
-  background explícito. Não remover essa declaração.
+### Tema claro e escuro
+- O tema é escolhido por `data-theme` no `<html>` (`claro` ou `escuro`).
+  Ordem: escolha salva em `localStorage` (`tema`), depois
+  `prefers-color-scheme`, depois claro. O script inline bloqueante no `<head>`
+  de `RetroLayout.astro` define o atributo antes da primeira pintura.
+- Botão `#tema-toggle` na barra superior, com `aria-pressed`. É um `<button>`,
+  então funciona com teclado.
+- `color-scheme` é declarado por tema (`light` em `:root`, `dark` em
+  `[data-theme="escuro"]`). Isso impede que o Auto Dark Mode do navegador
+  escureça seções do tema claro por conta própria.
+- Cores só por token. Quem precisa de cor fixa (WhatsApp, impressão) fica de
+  fora, com justificativa no próprio código.
+- Imagens com fundo claro têm versão `-escuro.svg`, trocada por CSS
+  (`.img-tema-claro` / `.img-tema-escuro`). Impressão mostra só a versão clara.
 
 ## Regras (máx. 10)
 1. Nunca sobrescrever badges/pills (`.eyebrow`, `.chip`, `.hashtag`) com
@@ -90,8 +98,8 @@ técnico.
 2. Toda seção de nível superior usa `padding: 72px 0` (ver Design System).
 3. Antes de declarar `.algo p { ... }`, verificar se `.algo` contém um
    `.eyebrow` ou outro badge que vazaria a regra.
-4. `color-scheme: light only` não pode ser removido sem decisão explícita
-   de suportar dark mode.
+4. `color-scheme` acompanha o tema ativo (ver "Tema claro e escuro"). Não
+   declarar `light only` de novo: o site suporta os dois temas.
 5. Conteúdo do currículo (experiências, formação, skills, certificações,
    idiomas) vive só em `src/data/sources/*.json` — nunca hardcoded em
    componente ou página.

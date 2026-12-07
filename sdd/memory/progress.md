@@ -8,7 +8,7 @@ Fase 15 (Portfólio de Projetos)                      [x] done — publicado no 
 ```
 
 ## Features ativas
-`feat-20-tokens-design-system` (branch `feat/tokens-design-system`), pronta, aguardando merge.
+feat-20 (PR #34), feat-21 e feat-22 em andamento na chain.
 
 ## Próximo passo
 feat-21 (tema escuro) depois da feat-20 merged.
