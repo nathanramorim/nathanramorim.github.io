@@ -1,29 +1,28 @@
 {
-  "titulo": "Uma biblioteca para estudar no seu ritmo",
-  "lead": "Os conhecimentos que uso nos projetos, organizados por tema e pensados para ler no celular, no iPad ou no computador. Você estuda sozinho ou a gente combina um jeito de estudar junto.",
-  "cards": [
+  "eyebrow": "Biblioteca de estudo",
+  "titulo": "Estude e consulte quando precisar",
+  "lead": "Os conhecimentos que uso nos projetos, organizados por tema. Leitura no celular, no iPad ou no computador.",
+  "assuntos": [
     {
-      "icon": "compass",
-      "titulo": "Trilhas de aula",
-      "texto": "Aulas que mostram o mecanismo funcionando: mapa clicável, simulação passo a passo e checklist para marcar o que já entendeu."
+      "titulo": "Princípios",
+      "texto": "Clean Architecture, DDD, SOLID e segurança por design.",
+      "imagem": "/images/biblioteca/principios.svg"
     },
     {
-      "icon": "file",
-      "titulo": "Resumo de 30 segundos",
-      "texto": "Antes de ler o documento inteiro, o essencial do tema em poucas linhas."
+      "titulo": "Padrões de arquitetura",
+      "texto": "CQRS, event-driven, idempotência e monolito modular.",
+      "imagem": "/images/biblioteca/padroes-arquiteturais.svg"
     },
     {
-      "icon": "link",
-      "titulo": "Conexões entre temas",
-      "texto": "Cada documento aponta para os que estão relacionados, e um mapa em grafo mostra o todo."
+      "titulo": "Padrões de projeto",
+      "texto": "Criacionais, estruturais e comportamentais, com quando usar cada um.",
+      "imagem": "/images/biblioteca/padroes-de-projeto.svg"
     },
     {
-      "icon": "check-circle",
-      "titulo": "Busca e leitura em qualquer tela",
-      "texto": "Menu, sumário e busca pensados para celular, iPad e navegador. Tudo roda no próprio navegador, sem serviço externo."
+      "titulo": "Stacks e plataformas",
+      "texto": "Next.js, Python, Go, AWS, Vercel e Supabase, com as decisões de cada uma.",
+      "imagem": "/images/biblioteca/stacks-plataformas.svg"
     }
   ],
-  "ctaWhatsapp": "Quero estudar contigo",
-  "ctaBiblioteca": "Entrar na biblioteca (acesso restrito)",
-  "bibliotecaUrl": "https://estudos.nathanramorim.com"
+  "ctaWhatsapp": "Quero estudar contigo"
 }

@@ -6,27 +6,133 @@ const WHATSAPP_ESTUDO = 'https://wa.me/553198953514?text=Quero%20estudar%20conti
 ---
 
 <section class="estude-section" id="estude-comigo">
-	<p class="eyebrow" style="text-align: center;">Estude comigo</p>
+	<p class="eyebrow" style="text-align: center;">{estude.eyebrow}</p>
 	<h2 class="section-title">{estude.titulo}</h2>
 	<p class="section-lead">{estude.lead}</p>
 
 	<div class="estude-grid">
 		{
-			estude.cards.map((c) => (
-				<div class="estude-card">
-					<div class="estude-icon"><Icon name={c.icon as 'compass'} size={22} /></div>
-					<p class="estude-titulo">{c.titulo}</p>
-					<p class="estude-texto">{c.texto}</p>
-				</div>
+			estude.assuntos.map((a) => (
+				<article class="estude-card" data-tilt data-src={a.imagem}>
+					<div class="estude-media">
+						<img src={a.imagem} alt="" aria-hidden="true" loading="lazy" width="640" height="360" />
+					</div>
+					<div class="estude-body">
+						<p class="estude-titulo">{a.titulo}</p>
+						<p class="estude-texto">{a.texto}</p>
+					</div>
+				</article>
 			))
 		}
 	</div>
 
 	<div class="footer-actions" style="margin-top: 32px;">
 		<a class="btn-primary" href={WHATSAPP_ESTUDO} target="_blank" rel="noopener"><Icon name="message" size={16} /> {estude.ctaWhatsapp}</a>
-		<a class="btn-outline" href={estude.bibliotecaUrl} target="_blank" rel="noopener"><Icon name="briefcase" size={16} /> {estude.ctaBiblioteca}</a>
 	</div>
 </section>
+
+<script>
+	// Hover 3D com Three.js: a capa vira uma superfície que inclina para o ponteiro.
+	// O Three.js só carrega no primeiro hover. Desligado para movimento reduzido e telas sem mouse.
+	const reduzir = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	const mouseFino = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+	if (!reduzir && mouseFino) {
+		document.querySelectorAll<HTMLElement>('[data-tilt]').forEach((card) => {
+			const media = card.querySelector<HTMLElement>('.estude-media');
+			const img = card.querySelector<HTMLImageElement>('img');
+			if (!media || !img) return;
+			const src = card.dataset.src ?? img.src;
+
+			let cena: any = null;
+			let carregando = false;
+			let ativo = false;
+			let raf = 0;
+			let alvoX = 0, alvoY = 0, x = 0, y = 0;
+
+			const criar = async () => {
+				const THREE = await import('three');
+				const canvas = document.createElement('canvas');
+				canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .3s ease;pointer-events:none;';
+				media.appendChild(canvas);
+
+				const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+				renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+				const cena3d = new THREE.Scene();
+				const camera = new THREE.PerspectiveCamera(30, 16 / 9, 0.1, 100);
+				camera.position.z = 3.2;
+
+				const textura = new THREE.TextureLoader().load(src);
+				textura.colorSpace = THREE.SRGBColorSpace;
+				const altura = 1.6;
+				const plano = new THREE.Mesh(
+					new THREE.PlaneGeometry(altura * (640 / 360), altura),
+					new THREE.MeshBasicMaterial({ map: textura, transparent: true })
+				);
+				cena3d.add(plano);
+
+				const ajustar = () => {
+					const w = img.clientWidth;
+					const h = img.clientHeight;
+					renderer.setSize(w, h, false);
+					camera.aspect = w / h;
+					camera.updateProjectionMatrix();
+				};
+				ajustar();
+				window.addEventListener('resize', ajustar);
+
+				return { canvas, renderer, cena3d, camera, plano };
+			};
+
+			const quadro = () => {
+				if (!cena) return;
+				const { renderer, cena3d, camera, plano } = cena;
+				x += (alvoX - x) * 0.12;
+				y += (alvoY - y) * 0.12;
+				plano.rotation.y = x * 0.7;
+				plano.rotation.x = -y * 0.5;
+				const z = ativo ? 0.18 : 0;
+				plano.position.z += (z - plano.position.z) * 0.12;
+				renderer.render(cena3d, camera);
+
+				const parado = !ativo && Math.abs(x) < 0.001 && Math.abs(y) < 0.001 && Math.abs(plano.position.z) < 0.001;
+				if (parado) {
+					cena.canvas.style.opacity = '0';
+					img.style.visibility = '';
+					raf = 0;
+					return;
+				}
+				raf = requestAnimationFrame(quadro);
+			};
+
+			card.addEventListener('pointerenter', async () => {
+				ativo = true;
+				if (!cena && !carregando) {
+					carregando = true;
+					cena = await criar();
+					carregando = false;
+				}
+				if (!ativo || !cena) return;
+				cena.canvas.style.opacity = '1';
+				img.style.visibility = 'hidden';
+				if (!raf) raf = requestAnimationFrame(quadro);
+			});
+
+			card.addEventListener('pointermove', (e) => {
+				const r = card.getBoundingClientRect();
+				alvoX = (e.clientX - r.left) / r.width - 0.5;
+				alvoY = (e.clientY - r.top) / r.height - 0.5;
+			});
+
+			card.addEventListener('pointerleave', () => {
+				ativo = false;
+				alvoX = 0;
+				alvoY = 0;
+				if (cena && !raf) raf = requestAnimationFrame(quadro);
+			});
+		});
+	}
+</script>
 
 <style>
 	.estude-section {
@@ -38,7 +144,7 @@ const WHATSAPP_ESTUDO = 'https://wa.me/553198953514?text=Quero%20estudar%20conti
 
 	.estude-grid {
 		display: grid;
-		grid-template-columns: repeat(3, 1fr);
+		grid-template-columns: repeat(4, minmax(0, 1fr));
 		gap: 16px;
 		margin-top: 32px;
 		text-align: left;
@@ -48,35 +154,59 @@ const WHATSAPP_ESTUDO = 'https://wa.me/553198953514?text=Quero%20estudar%20conti
 		background: var(--panel);
 		border: 1px solid var(--panel-border);
 		border-radius: var(--radius);
-		padding: 20px;
+		overflow: hidden;
 	}
 
-	.estude-icon {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		width: 40px;
-		height: 40px;
-		border-radius: 10px;
-		background: var(--accent-soft, #dbeafe);
-		color: var(--cyan);
-		margin-bottom: 12px;
+	.estude-card img {
+		display: block;
+		width: 100%;
+		max-width: 100%;
+		height: auto;
+	}
+
+	.estude-body {
+		padding: 14px 16px 16px;
 	}
 
 	.estude-titulo {
 		font-weight: 700;
 		color: var(--text);
-		margin: 0 0 6px;
+		margin: 0 0 4px;
+		font-size: 0.95rem;
 	}
 
 	.estude-texto {
-		font-size: 0.9rem;
+		font-size: 0.82rem;
 		color: var(--muted, #5b6675);
 		margin: 0;
-		line-height: 1.5;
+		line-height: 1.45;
 	}
 
-	@media (max-width: 860px) {
+	.estude-card {
+		transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+		transform-style: preserve-3d;
+	}
+
+	.estude-card:hover {
+		transform: translateY(-4px);
+		border-color: var(--accent);
+		box-shadow: 0 18px 40px -18px rgba(79, 142, 247, 0.45);
+	}
+
+	.estude-media {
+		position: relative;
+	}
+
+
+
+
+	@media (max-width: 960px) {
+		.estude-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	@media (max-width: 540px) {
 		.estude-grid {
 			grid-template-columns: 1fr;
 		}
