@@ -12,7 +12,7 @@ Nenhuma. Discovery 05 (reposicionamento: método + Busize, DS, tema claro/escuro
 
 ## Próximo passo
 Responder as 4 perguntas do `discovery-05` e abrir `feat-19-skills-de-ia` via /nova-feature.
-**Bloqueios:** confirmar o DS ("Resource AI"), a fonte .
+**Bloqueios:** frase central (pergunta 4 do discovery-05).
 
 ## Handoff da última sessão
 - Domínio nathanramorim.com no ar (PR #32). Discovery 05 em `sdd/discovery/*-05-*`.

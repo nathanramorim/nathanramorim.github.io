@@ -17,7 +17,9 @@ técnica. A Busize vende método, diagnóstico e mentoria. O reposicionamento
 alinha as duas.
 
 Junto com a mudança de mensagem vêm três mudanças de forma:
-- Adotar o novo design system, mantendo **as cores atuais e o avatar**.
+- Adotar o design system pessoal (`resources-ia/design-systems/nathan-amorim`),
+  mantendo **as cores atuais no tema claro e o avatar atual**. O DS é escuro e
+  azul, e vira o tema escuro.
 - Trazer as transições já validadas no site da Busize.
 - Oferecer **tema claro e escuro** com um botão de alternância.
 
@@ -77,16 +79,14 @@ ferramentas, blog e podcast.
 |---|---|
 | A mensagem nova ficar abstrata ("método", "conhecimento") e perder a clareza de hoje | Cada promessa vem acompanhada de prova: decisão real, case, ferramenta |
 | Confundir o visitante sobre Nathan × Busize | Nathan é a pessoa e o método; Busize é onde contratar. Um bloco só, com um CTA claro |
-| O design system da Busize puxar a identidade para teal/escuro e o site perder a cara própria | Usar a estrutura e os componentes do DS com os tokens de cor atuais (azul, fundo claro) |
+| Misturar identidade pessoal com a da Busize | Cores e fontes vêm só do DS pessoal; da Busize entram conceito e movimento |
 | Tema escuro mal feito (contraste, imagens SVG com fundo branco) | Critérios de contraste e revisão das imagens em `criteria-05` |
 | Link da Biblioteca levar a página quebrada ou sem login | Publicar o link só depois que `estudos.nathanramorim.com` estiver no ar com o Access |
 
 ## 7. Perguntas em aberto (para o usuário)
-1. **"Resource AI"**: não achei nada com esse nome. O único design system nos
-   seus artifacts é o **Busize Design System**. É esse? Se não for, onde está?
-2. **Tipografia**: o DS usa Geist (e Geist Mono). O site usa Montserrat. Trocar
-   para Geist ou manter Montserrat? Pela regra de "manter as cores", minha
-   leitura é que a fonte pode mudar, mas preciso confirmar.
+1. ~~"Resource AI"~~ **Resolvido:** é o `resources-ia`, pasta
+   `design-systems/nathan-amorim` (DS pessoal v1.2), não o da Busize.
+2. ~~Tipografia~~ **Resolvido pelo DS:** Inter e JetBrains Mono.
 3. ~~Endereço da Biblioteca~~ **Resolvido:** `estudos.nathanramorim.com`.
    A publicação e o acesso ficam com o repositório `biblioteca-estudo`.
 4. **Frase central**: quer propor a sua, ou que eu proponha 2 ou 3 opções

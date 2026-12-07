@@ -20,12 +20,17 @@ Seis frentes independentes, cada uma vira uma feature (ver §8):
   `<meta>` de `RetroLayout.astro:26` e no `:root`). A frente C é a "decisão
   explícita de suportar dark mode" que a regra exige. Registrar em
   `constitution.md` (Decisões resolvidas + Regras 4 e 7) na mesma feature.
-- **Paleta mantida.** Os valores atuais de `--bg`, `--panel`, `--text`,
-  `--cyan:#2563eb` etc. continuam sendo a base do tema claro. Do Busize Design
-  System entram a **estrutura** (nomes semânticos de token, raios, bordas de 1px
-  sem sombra, componentes, voz) e **não** o teal `#04A8B4` nem o fundo
-  `#090B10`. O tema escuro deriva da mesma família azul (ex.: fundo
-  azul-marinho bem escuro, acento `#2563eb` clareado para passar contraste).
+- **Paleta mantida no tema claro.** Os valores atuais de `--bg`, `--panel`,
+  `--text`, `--cyan:#2563eb` etc. continuam sendo o tema claro, sem mudança.
+- **Tema escuro = design system pessoal.** O DS `nathan-amorim` v1.2
+  (`nathanramorim/resources-ia`, `design-systems/nathan-amorim/`) é escuro
+  só e da mesma família azul. Os tokens dele viram o tema escuro do site, sem
+  inventar cor: `--bg:#0d0f14`, `--surface:#1a1d24`, `--text:#e9ecf4`,
+  `--muted:#99a2b8`, `--accent:#4f8ef7`, `--accent2:#8aa4ff`,
+  `--success:#22c55e`, `--danger:#ef4444`. As regras de contraste do DS
+  (decisão 5) valem: branco sobre `--accent` só em botão com texto grande.
+- **Busize é referência de conceito e de movimento**, não de cor: o teal e o
+  fundo dela não entram.
 - **Avatar mantido** (`src/assets/avatar.jpg`, `Avatar.astro`).
 - **Site continua estático** (Astro + GitHub Pages), sem backend e sem segredo.
   A Biblioteca é outro projeto, em outra hospedagem.
@@ -51,19 +56,26 @@ Seis frentes independentes, cada uma vira uma feature (ver §8):
   texto de abertura de cada uma muda se não combinar com a nova mensagem.
 
 ### B · Design system
-- Fonte da verdade: artifact **Busize Design System** (`project/tokens.json`,
-  `project/components/bundle.css`), **a confirmar com o usuário** (ver
-  pergunta 1 do discovery).
-- Implementação: camada de tokens semânticos em `global.css`
-  (`--bg`, `--surface`, `--surface-solid`, `--line`, `--text`, `--muted`,
-  `--subtle`, `--accent`, `--accent-text`, `--accent-soft`, `--accent-line`,
-  `--focus`, `--radius-lg:12px`, `--radius-xl:16px`). Os nomes atuais
-  (`--cyan`, `--green`, `--panel`) viram alias durante a migração e são
-  removidos no fim.
-- Componentes a portar como CSS puro, reaproveitando as classes do DS:
-  `Eyebrow`, `Button`, `Chip`, `Card`, `Kpi`, `Callout`, `Nav`. Nada de React.
-- Tipografia: Geist + Geist Mono se o usuário aprovar. Senão, Montserrat fica
-  e só a escala tipográfica do DS é adotada.
+- Fonte da verdade: **`nathanramorim/resources-ia` →
+  `design-systems/nathan-amorim/`** (`DESIGN.md` v1.2, `tokens.css`,
+  `components.css`). Repositório privado: copiar só os valores de token e os
+  padrões de componente, nunca os assets de personagem (o DS proíbe enviar a
+  serviço externo; o site é público).
+- Implementação: camada de tokens semânticos em `global.css` com os nomes do
+  DS (`--bg`, `--surface`, `--text`, `--muted`, `--accent`, `--accent2`,
+  `--success`, `--danger`, `--title`, `--body`, `--mono`). Um bloco para o tema
+  claro (valores atuais) e outro para o escuro (valores do DS). Os nomes
+  atuais (`--cyan`, `--green`, `--panel`) viram alias durante a migração e
+  são removidos no fim.
+- Componentes do DS que fazem sentido em página web (o DS nasceu para
+  carrossel): `eyebrow`, título com trecho destacado (`.hl`), `card`
+  (`.solucao` / `.alerta`), `chip`, botão em pílula, número grande (`.num`) e
+  assinatura (`.sig`). Portar como CSS puro, sem as medidas fixas de slide.
+- **Tipografia: Inter** (títulos e texto) e **JetBrains Mono** (eyebrow,
+  rótulos, números), como define o DS. Montserrat sai. Atualizar a linha
+  "Tema visual" da constituição.
+- **Avatar:** o site mantém a foto atual (`src/assets/avatar.jpg`), pedido do
+  usuário. O avatar cartoon do DS não entra.
 
 ### C · Tema claro/escuro
 - Atributo `data-theme="light|dark"` no `<html>`, igual ao DS.
@@ -221,7 +233,7 @@ Ordem sugerida (E e F são independentes e podem ir antes):
 
 1. **feat-19 · skills-de-ia**: frente E (5 ferramentas novas + chamada "Skills de IA"). Pequena, sem dependência.
 2. **feat-20 · tokens-design-system**: frente B (tokens e componentes, ainda
-   só no tema claro). Depende da resposta sobre "Resource AI" e da fonte.
+   só no tema claro). Fonte: DS `nathan-amorim` do `resources-ia`.
 3. **feat-21 · tema-claro-escuro**: frente C. Depende da 20; atualiza a
    constituição.
 4. **feat-22 · transicoes**: frente D. Depende da 21 (variantes por tema).
