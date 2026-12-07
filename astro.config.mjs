@@ -4,6 +4,6 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://nathanramorim.github.io',
+  site: 'https://nathanramorim.com',
   integrations: [sitemap()],
 });

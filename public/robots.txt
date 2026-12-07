@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://nathanramorim.github.io/sitemap-index.xml
+Sitemap: https://nathanramorim.com/sitemap-index.xml
