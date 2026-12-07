@@ -1,4 +1,5 @@
 ---
+import Icon from '../presentation/components/Icon.astro';
 import RetroLayout from '../layouts/RetroLayout.astro';
 import Avatar from '../presentation/components/Avatar.astro';
 import FeaturedPosts from '../presentation/components/FeaturedPosts.astro';
@@ -19,10 +20,10 @@ const WHATSAPP_URL =
 const GITHUB_URL = 'https://github.com/nathanramorim';
 
 const pilares = [
-	{ icon: '🧭', title: 'Arquitetura', text: 'soluções que cabem no orçamento e na governança' },
-	{ icon: '🤖', title: 'Operação com IA', text: 'agentes que vão da tarefa ao deploy' },
-	{ icon: '⚙️', title: 'Automação', text: 'trabalho manual que passa a rodar sozinho' },
-	{ icon: '👥', title: 'Liderança técnica', text: 'times que entregam com método, não com heroísmo' },
+	{ icon: 'compass', title: 'Arquitetura', text: 'soluções que cabem no orçamento e na governança' },
+	{ icon: 'bot', title: 'Operação com IA', text: 'agentes que vão da tarefa ao deploy' },
+	{ icon: 'settings', title: 'Automação', text: 'trabalho manual que passa a rodar sozinho' },
+	{ icon: 'users', title: 'Liderança técnica', text: 'times que entregam com método, não com heroísmo' },
 ];
 
 const experiencia = experiences.map((e) => ({
@@ -49,8 +50,8 @@ const experiencia = experiences.map((e) => ({
 				ser feito, os agentes de IA fazem o trabalho repetitivo e as pessoas decidem o que importa.
 			</p>
 			<div class="hero-actions">
-				<a class="btn-primary" href={WHATSAPP_URL} target="_blank" rel="noopener">💬 Conversar sobre um projeto</a>
-				<a class="btn-outline" href={GITHUB_URL} target="_blank" rel="noopener">🐙 Ver no GitHub</a>
+				<a class="btn-primary" href={WHATSAPP_URL} target="_blank" rel="noopener"><Icon name="message" size={16} /> Conversar sobre um projeto</a>
+				<a class="btn-outline" href={GITHUB_URL} target="_blank" rel="noopener"><Icon name="code" size={16} /> Ver no GitHub</a>
 			</div>
 		</div>
 
@@ -72,7 +73,7 @@ const experiencia = experiences.map((e) => ({
 			{
 				pilares.map((p) => (
 					<div class="pilar">
-						<div class="pilar-icon">{p.icon}</div>
+						<div class="pilar-icon"><Icon name={p.icon} size={26} /></div>
 						<p class="pilar-title">{p.title}</p>
 						<p class="pilar-text">{p.text}</p>
 					</div>
@@ -101,9 +102,9 @@ const experiencia = experiences.map((e) => ({
 						<h3>{d.titulo}</h3>
 						<img src={d.imagem} alt={d.imagemAlt} loading="lazy" width="1280" height="546" />
 						<div class="decisao-grid">
-							<div><p class="decisao-label">🧩 O desafio</p><p>{d.desafio}</p></div>
-							<div><p class="decisao-label">✅ A decisão</p><p>{d.decisao}</p></div>
-							<div><p class="decisao-label">💡 Por quê</p><p>{d.porque}</p></div>
+							<div><p class="decisao-label"><Icon name="target" size={16} /> O desafio</p><p>{d.desafio}</p></div>
+							<div><p class="decisao-label"><Icon name="check-circle" size={16} /> A decisão</p><p>{d.decisao}</p></div>
+							<div><p class="decisao-label"><Icon name="lightbulb" size={16} /> Por quê</p><p>{d.porque}</p></div>
 						</div>
 					</article>
 				))
@@ -143,7 +144,7 @@ const experiencia = experiences.map((e) => ({
 			}
 		</div>
 		<div class="hero-actions" style="justify-content: center; margin-top: 24px;">
-			<a class="btn-outline" href="/cv">📄 Ver o currículo completo</a>
+			<a class="btn-outline" href="/cv"><Icon name="file" size={16} /> Ver o currículo completo</a>
 		</div>
 	</section>
 
@@ -205,8 +206,8 @@ const experiencia = experiences.map((e) => ({
 			consumindo tempo da sua equipe, me chama.
 		</p>
 		<div class="footer-actions">
-			<a class="btn-primary" href={WHATSAPP_URL} target="_blank" rel="noopener">💬 Falar no WhatsApp</a>
-			<a class="btn-outline" href="https://www.linkedin.com/in/nathanramorim/" target="_blank" rel="noopener">💼 LinkedIn</a>
+			<a class="btn-primary" href={WHATSAPP_URL} target="_blank" rel="noopener"><Icon name="message" size={16} /> Falar no WhatsApp</a>
+			<a class="btn-outline" href="https://www.linkedin.com/in/nathanramorim/" target="_blank" rel="noopener"><Icon name="link" size={16} /> LinkedIn</a>
 		</div>
 	</section>
 

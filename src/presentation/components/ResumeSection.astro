@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 import type { Experience } from '../../domain/entities/Experience';
 import type { Education } from '../../domain/entities/Education';
 import type { Certification } from '../../domain/entities/Certification';
@@ -83,10 +84,10 @@ const metrics = [
 		<div class="cv-card">
 			<p class="cv-card-title">Contato</p>
 			<div class="contact-list">
-				<a href="mailto:nathan.ramorim@gmail.com">✉️ nathan.ramorim@gmail.com</a>
-				<a href="https://www.linkedin.com/in/nathanramorim/" target="_blank" rel="noopener">💼 linkedin.com/in/nathanramorim</a>
-				<a href="https://github.com/nathanramorim" target="_blank" rel="noopener">🐙 github.com/nathanramorim</a>
-				<span class="contact-location">📍 Barbacena, MG · Brasil</span>
+				<a href="mailto:nathan.ramorim@gmail.com"><Icon name="mail" size={14} /> nathan.ramorim@gmail.com</a>
+				<a href="https://www.linkedin.com/in/nathanramorim/" target="_blank" rel="noopener"><Icon name="briefcase" size={14} /> linkedin.com/in/nathanramorim</a>
+				<a href="https://github.com/nathanramorim" target="_blank" rel="noopener"><Icon name="code" size={14} /> github.com/nathanramorim</a>
+				<span class="contact-location"><Icon name="map-pin" size={14} /> Barbacena, MG · Brasil</span>
 			</div>
 		</div>
 
@@ -101,7 +102,7 @@ const metrics = [
 			<div class="contact-list">
 				{
 					podcasts.map((ep) => (
-						<a href={ep.url} target="_blank" rel="noopener">🎙️ {ep.titulo} · {ep.programa} ({ep.ano})</a>
+						<a href={ep.url} target="_blank" rel="noopener"><Icon name="mic" size={14} /> {ep.titulo} · {ep.programa} ({ep.ano})</a>
 					))
 				}
 			</div>
