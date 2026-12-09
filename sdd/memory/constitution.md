@@ -1,11 +1,11 @@
 # Constituição — nathan-amorim (site pessoal)
 
 ## Missão
-Site pessoal (portfólio + currículo + blog) de Nathan Amorim, alinhado ao
-perfil do GitHub: mostra experiência, tomada de decisão (decisões de
-arquitetura, princípios, cases) e as ferramentas que ele cria para
-desenvolver com IA, em linguagem simples, para quem contrata e para quem é
-técnico.
+Site pessoal (portfólio + currículo + blog) de Nathan Amorim. A home fala
+com quem não é técnico: o que ele faz (treinamento e mentoria em IA pela
+Busize), skills abertas, experiência e conteúdo. A tomada de decisão
+(fluxo de entrega, decisões de arquitetura, princípios, cases) mora no perfil
+do GitHub, e a home leva o técnico até lá (discovery 06).
 
 ## Stack
 | Camada | Escolha | Motivo |
@@ -21,7 +21,7 @@ técnico.
 | Decisão | Resolução |
 |---------|-----------|
 | Tema visual | Claro (padrão) e escuro, ambos com tokens semânticos do design system pessoal (`resources-ia/design-systems/nathan-amorim`). Claro: fundo branco, `--accent:#2563eb`. Escuro: `--bg:#0d0f14`, `--accent:#4f8ef7`. Tipografia Inter e JetBrains Mono (feat-20) |
-| Estrutura de conteúdo | Página única (home) com todas as seções, incluindo currículo completo, em vez de espalhar por várias páginas — `/cv` existe à parte só para impressão/PDF, reaproveitando o mesmo componente `ResumeSection` |
+| Estrutura de conteúdo | Home curta para o leigo; conteúdo técnico (decisões, princípios, fluxo, cases) no perfil do GitHub, com um bloco "Para quem é técnico" na home (discovery 06). `/cv` existe à parte para impressão/PDF, reaproveitando `ResumeSection` |
 | Contato principal | WhatsApp (`wa.me/553198953514`) via CTA no hero, banner, footer e bolha flutuante — não formulário |
 
 ## Design System (padrões obrigatórios)
