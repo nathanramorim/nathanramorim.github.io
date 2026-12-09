@@ -1,23 +1,17 @@
-# Progress — nathan-amorim (site pessoal)
+# Progress · nathan-amorim (site pessoal)
 
 ## Status
-```
-Fase 0-13 (Foundation → Practical Example Section)   [x] done — no ar em produção
-Fase 14 (Case SaaS Próprio)                          [x] done — publicado no ar
-Fase 15 (Portfólio de Projetos)                      [x] done — publicado no ar
-```
+Fases 0 a 24 done e no ar (último merge: PR #47, Busize com treinamento).
 
 ## Features ativas
-feat-20 (PR #34), feat-21 e feat-22 prontas, na chain. feat-23 e feat-24 bloqueadas.
+Nenhuma em código. Discovery 06 em `sdd/discovery/*-06-landing-leigo.md`.
 
 ## Próximo passo
-feat-21 (tema escuro) depois da feat-20 merged.
-**Bloqueios:** frase central (pergunta 4 do discovery-05).
+Responder as 5 perguntas do discovery 06 e abrir feat-25 (home enxuta),
+feat-26 (avatar moeda), feat-27 (cena 3D).
+**Bloqueios:** cartoon em alta resolução (feat-26); README do perfil (feat-25).
 
-## Handoff da última sessão
-- Domínio nathanramorim.com no ar (PR #32). Discovery 05 em `sdd/discovery/*-05-*`.
-
-## Última sessão
-- Liberados todos os posts do blog e revisada a linkagem interna SEO por assunto.
+## Pendências fora do código
+PR #44 (menu Extensões de IA), token Cloudflare, Search Console.
 
 > Histórico completo em `progress-log.md`

@@ -1,0 +1,143 @@
+---
+// Avatar que vira moeda: clique, Enter ou Espaço gira e mostra o personagem cartoon.
+// Com movimento reduzido, a troca acontece sem giro. Recarregar volta para a foto.
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import foto from '../../assets/avatar.jpg';
+import cartoon from '../../assets/avatar-cartoon.png';
+
+interface Props {
+	size?: number;
+}
+
+const { size = 120 } = Astro.props;
+---
+
+<button
+	type="button"
+	class="avatar-flip"
+	style={`--avatar-size: ${size}px`}
+	aria-pressed="false"
+	aria-label="Ver versão cartoon"
+	title="Clique para virar"
+	data-avatar-flip
+>
+	<span class="avatar-coin">
+		<span class="avatar-face avatar-frente">
+			<Image src={foto} alt="Foto de Nathan Amorim" width={size * 3} height={size * 3} quality={90} />
+		</span>
+		<span class="avatar-face avatar-verso">
+			<Image src={cartoon} alt="Nathan Amorim em versão cartoon" width={192} height={192} loading="lazy" />
+		</span>
+	</span>
+	<span class="avatar-selo" aria-hidden="true"><Icon name="rotate" size={16} /></span>
+</button>
+
+<script>
+	document.querySelectorAll<HTMLButtonElement>('[data-avatar-flip]').forEach((btn) => {
+		btn.addEventListener('click', () => {
+			const virado = btn.classList.toggle('is-virado');
+			btn.setAttribute('aria-pressed', String(virado));
+			btn.setAttribute('aria-label', virado ? 'Ver foto' : 'Ver versão cartoon');
+		});
+	});
+</script>
+
+<style>
+	.avatar-flip {
+		position: relative;
+		display: block;
+		width: var(--avatar-size);
+		height: var(--avatar-size);
+		margin: 0 auto;
+		padding: 0;
+		border: 0;
+		background: none;
+		cursor: pointer;
+		perspective: 800px;
+		border-radius: 50%;
+	}
+
+	.avatar-flip:focus-visible {
+		outline: 2px solid var(--accent);
+		outline-offset: 4px;
+	}
+
+	.avatar-coin {
+		position: absolute;
+		inset: 0;
+		transform-style: preserve-3d;
+		transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+	}
+
+	.avatar-flip.is-virado .avatar-coin {
+		transform: rotateY(180deg);
+	}
+
+	.avatar-face {
+		position: absolute;
+		inset: 0;
+		border-radius: 50%;
+		padding: 3px;
+		background: linear-gradient(135deg, var(--accent), var(--accent2));
+		box-shadow: 0 0 24px var(--glow-strong);
+		backface-visibility: hidden;
+		-webkit-backface-visibility: hidden;
+	}
+
+	.avatar-verso {
+		transform: rotateY(180deg);
+	}
+
+	.avatar-face :global(img) {
+		width: 100%;
+		height: 100%;
+		border-radius: 50%;
+		object-fit: cover;
+		display: block;
+		background: var(--surface);
+	}
+
+	.avatar-selo {
+		position: absolute;
+		right: -4px;
+		bottom: -4px;
+		width: 34px;
+		height: 34px;
+		display: grid;
+		place-items: center;
+		border-radius: 50%;
+		background: var(--accent);
+		border: 3px solid var(--panel);
+		color: white;
+		box-shadow: 0 4px 12px var(--glow-strong);
+		transition: transform 0.3s ease;
+		animation: selo-pulso 1.6s ease-out 1s 3;
+		z-index: 1;
+	}
+
+	.avatar-flip:hover .avatar-selo,
+	.avatar-flip:focus-visible .avatar-selo {
+		transform: rotate(-120deg) scale(1.08);
+	}
+
+	@keyframes selo-pulso {
+		0% {
+			box-shadow: 0 0 0 0 var(--glow-strong);
+		}
+		70% {
+			box-shadow: 0 0 0 12px transparent;
+		}
+		100% {
+			box-shadow: 0 4px 12px var(--glow-strong);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.avatar-coin,
+		.avatar-selo {
+			transition: none;
+			animation: none;
+		}
+	}
+</style>

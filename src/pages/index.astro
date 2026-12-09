@@ -1,12 +1,12 @@
 ---
 import Icon from '../presentation/components/Icon.astro';
 import RetroLayout from '../layouts/RetroLayout.astro';
-import Avatar from '../presentation/components/Avatar.astro';
+import AvatarFlip from '../presentation/components/AvatarFlip.astro';
+import HeroScene from '../presentation/components/HeroScene.astro';
 import FeaturedPosts from '../presentation/components/FeaturedPosts.astro';
 import SiteFooter from '../presentation/components/SiteFooter.astro';
 import EstudeComigo from '../presentation/components/EstudeComigo.astro';
 import { GetFeaturedPosts } from '../domain/usecases/GetFeaturedPosts';
-import decisoes from '../data/sources/decisoes.json';
 import ferramentas from '../data/sources/ferramentas.json';
 import podcasts from '../data/sources/podcasts.json';
 import { GetExperienceHistory } from '../domain/usecases/GetExperienceHistory';
@@ -41,6 +41,8 @@ const experiencia = experiences.map((e) => ({
 	description="Arquiteto de Soluções e Tech Lead, com mais de 10 anos em desenvolvimento de software. Resolvo problema de negócio com método e conhecimento: entendo antes de decidir, ensino e acompanho times a decidir com critério, com IA no jeito de trabalhar."
 	chromeTitle="nathan-amorim"
 >
+	<div class="hero-stage">
+	<HeroScene />
 	<header class="hero-grid">
 		<div class="hero-copy">
 			<p class="eyebrow">Arquiteto de Soluções · Tech Lead · Operação com IA</p>
@@ -57,7 +59,7 @@ const experiencia = experiences.map((e) => ({
 		</div>
 
 		<div class="hero-card">
-			<Avatar size={120} />
+			<AvatarFlip size={120} />
 			<div class="hero-card-name">Nathan Amorim</div>
 			<div class="hero-card-role">Arquiteto de Soluções e Tech Lead</div>
 			<div class="hero-card-stats">
@@ -68,6 +70,7 @@ const experiencia = experiences.map((e) => ({
 			</div>
 		</div>
 	</header>
+	</div>
 
 	<section class="busize-section" id="busize">
 		<p class="eyebrow" style="text-align: center;">Busize · Treinamento</p>
@@ -101,50 +104,28 @@ const experiencia = experiences.map((e) => ({
 		</div>
 	</section>
 
-	<section class="img-section" id="como-entrego" data-rv-bg="Método">
-		<p class="eyebrow" style="text-align: center;">Como eu entrego</p>
-		<p class="section-lead">Cada tarefa é um card no GitHub Project. O agente só começa quando o card chega na coluna dele.</p>
-		<div class="img-wrap">
-			<img class="img-tema-claro" src="/images/home/fluxo-entrega.svg" alt="Fluxo de entrega: problema, o que fazer, pessoa aprova, agentes de IA, no ar" width="1280" height="406" />
-			<img class="img-tema-escuro" src="/images/home/fluxo-entrega-escuro.svg" alt="" aria-hidden="true" width="1280" height="406" />
-		</div>
-	</section>
-
-	<section class="decisoes-section" id="decisoes" data-rv-bg="Decisões">
-		<p class="eyebrow" style="text-align: center;">Decisões de arquitetura</p>
-		<h2 class="section-title">Duas decisões reais, contadas de forma simples</h2>
-		<p class="section-lead">Os clientes estão anonimizados. O que importa aqui é o porquê de cada escolha.</p>
-		<div class="decisoes-list">
+	<section class="ferramentas-section" id="ferramentas" data-rv-bg="Skills">
+		<p class="eyebrow" style="text-align: center;">Skills de IA · abertas</p>
+		<h2 class="section-title">Skills para Claude Code que facilitam o dia a dia</h2>
+		<p class="section-lead">
+			Uma skill é uma habilidade pronta que você ensina ao Claude: em vez de explicar tudo de novo a
+			cada pedido, ele já sabe o caminho. Estas são as que criei e uso no meu trabalho, todas
+			abertas. Por trás delas está o <a href="https://forge-sdd.org" target="_blank" rel="noopener">Forge SDD</a>,
+			a metodologia que organiza o que a IA vai fazer.
+		</p>
+		<div class="ferramentas-grid">
 			{
-				decisoes.map((d) => (
-					<article class="decisao">
-						<h3>{d.titulo}</h3>
-						<img class="img-tema-claro" src={d.imagem} alt={d.imagemAlt} loading="lazy" width="1280" height="546" />
-						<img class="img-tema-escuro" src={d.imagem.replace('.svg', '-escuro.svg')} alt="" aria-hidden="true" loading="lazy" width="1280" height="546" />
-						<div class="decisao-grid">
-							<div><p class="decisao-label"><Icon name="target" size={16} /> O desafio</p><p>{d.desafio}</p></div>
-							<div><p class="decisao-label"><Icon name="check-circle" size={16} /> A decisão</p><p>{d.decisao}</p></div>
-							<div><p class="decisao-label"><Icon name="lightbulb" size={16} /> Por quê</p><p>{d.porque}</p></div>
+				ferramentas.map((f) => (
+					<a class="ferramenta" href={f.url} target="_blank" rel="noopener">
+						<img src={f.imagem} alt={`Banner do ${f.nome}`} loading="lazy" width="1280" height="420" />
+						<div class="ferramenta-body">
+							<div class="ferramenta-tipo"><span class="chip">{f.tipo}</span></div>
+							<p class="ferramenta-nome">{f.nome}</p>
+							<p>{f.frase}</p>
 						</div>
-					</article>
+					</a>
 				))
 			}
-		</div>
-	</section>
-
-	<section class="img-section">
-		<p class="eyebrow" style="text-align: center;">Como eu decido</p>
-		<div class="img-wrap">
-			<img class="img-tema-claro" src="/images/home/principios.svg" alt="Seis princípios: governança primeiro, escrever antes de codar, custo é requisito, só o necessário, fazer uma vez e usar sempre, pessoa decide" loading="lazy" width="1280" height="476" />
-			<img class="img-tema-escuro" src="/images/home/principios-escuro.svg" alt="" aria-hidden="true" loading="lazy" width="1280" height="476" />
-		</div>
-	</section>
-
-	<section class="img-section">
-		<p class="eyebrow" style="text-align: center;">Resultados</p>
-		<div class="img-wrap">
-			<img class="img-tema-claro" src="/images/home/cases.svg" alt="Três cases: escritório contábil, rede de autopeças e SaaS indo para produção" loading="lazy" width="1280" height="466" />
-			<img class="img-tema-escuro" src="/images/home/cases-escuro.svg" alt="" aria-hidden="true" loading="lazy" width="1280" height="466" />
 		</div>
 	</section>
 
@@ -168,28 +149,15 @@ const experiencia = experiences.map((e) => ({
 		</div>
 	</section>
 
-	<section class="ferramentas-section" id="ferramentas" data-rv-bg="Skills">
-		<p class="eyebrow" style="text-align: center;">Skills de IA · abertas</p>
-		<h2 class="section-title">Skills para Claude Code que facilitam o dia a dia</h2>
+	<section class="tecnico-section" id="para-tecnicos">
+		<p class="eyebrow" style="text-align: center;">Para quem é técnico</p>
+		<h2 class="section-title">Como eu decido e entrego está no GitHub</h2>
 		<p class="section-lead">
-			Uma skill é uma habilidade pronta que você ensina ao Claude: em vez de explicar tudo de novo a
-			cada pedido, ele já sabe o caminho. Estas são as que criei e uso no meu trabalho, todas
-			abertas. Por trás delas está o <a href="https://forge-sdd.org" target="_blank" rel="noopener">Forge SDD</a>,
-			a metodologia que organiza o que a IA vai fazer.
+			Fluxo de entrega com agentes, decisões de arquitetura, princípios de decisão e resultados,
+			com os diagramas, ficam no meu perfil do GitHub.
 		</p>
-		<div class="ferramentas-grid">
-			{
-				ferramentas.map((f) => (
-					<a class="ferramenta" href={f.url} target="_blank" rel="noopener">
-						<img src={f.imagem} alt={`Banner do ${f.nome}`} loading="lazy" width="1280" height="420" />
-						<div class="ferramenta-body">
-							<div class="ferramenta-tipo"><span class="chip">{f.tipo}</span></div>
-							<p class="ferramenta-nome">{f.nome}</p>
-							<p>{f.frase}</p>
-						</div>
-					</a>
-				))
-			}
+		<div class="hero-actions" style="justify-content: center; margin-top: 24px;">
+			<a class="btn-outline" href={GITHUB_URL} target="_blank" rel="noopener"><Icon name="code" size={16} /> Ver no GitHub</a>
 		</div>
 	</section>
 
@@ -241,7 +209,14 @@ const experiencia = experiences.map((e) => ({
 		color: var(--accent);
 	}
 
+	.hero-stage {
+		position: relative;
+		overflow: hidden;
+	}
+
 	.hero-grid {
+		position: relative;
+		z-index: 1;
 		display: grid;
 		grid-template-columns: 1.15fr 0.85fr;
 		gap: 48px;
@@ -403,9 +378,8 @@ const experiencia = experiences.map((e) => ({
 
 
 	.pilares-section,
-	.img-section,
-	.decisoes-section,
 	.exp-section,
+	.tecnico-section,
 	.ferramentas-section,
 	.podcasts-section {
 		padding: 72px 0;
@@ -456,57 +430,6 @@ const experiencia = experiences.map((e) => ({
 		color: var(--muted);
 		font-size: 0.88rem;
 		margin: 0;
-	}
-
-	.img-wrap {
-		max-width: 1080px;
-		margin: 0 auto;
-		padding: 0 24px;
-	}
-
-	.img-wrap img,
-	.decisao img {
-		width: 100%;
-		height: auto;
-		display: block;
-		border-radius: 14px;
-		border: 1px solid var(--surface-border);
-	}
-
-	.decisoes-list {
-		max-width: 1080px;
-		margin: 0 auto;
-		padding: 0 24px;
-		display: flex;
-		flex-direction: column;
-		gap: 48px;
-	}
-
-	.decisao h3 {
-		font-family: var(--body);
-		font-weight: 800;
-		color: var(--text);
-		margin: 0 0 12px;
-	}
-
-	.decisao-grid {
-		display: grid;
-		grid-template-columns: repeat(3, 1fr);
-		gap: 16px;
-		margin-top: 16px;
-	}
-
-	.decisao-grid p {
-		margin: 0;
-		font-family: var(--body);
-		font-size: 0.92rem;
-		color: var(--muted);
-	}
-
-	.decisao-grid .decisao-label {
-		font-weight: 800;
-		color: var(--text);
-		margin-bottom: 6px;
 	}
 
 	.exp-grid {
@@ -612,7 +535,6 @@ const experiencia = experiences.map((e) => ({
 			grid-template-columns: repeat(2, 1fr);
 		}
 
-		.decisao-grid,
 		.exp-grid,
 		.ferramentas-grid,
 		.podcasts-grid {
