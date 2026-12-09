@@ -1,0 +1,170 @@
+---
+// Cena 3D atrás do hero: rede de pontos que se conectam quando estão perto (lembra uma rede neural).
+// Three.js só carrega depois da página pronta. Pausa fora da tela e com a aba escondida.
+// Com movimento reduzido ou sem WebGL, a cena não aparece e o hero fica como sempre.
+---
+
+<canvas class="hero-scene" aria-hidden="true" data-hero-scene></canvas>
+
+<script>
+	const canvas = document.querySelector<HTMLCanvasElement>('[data-hero-scene]');
+	const reduzir = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+	async function iniciar(el: HTMLCanvasElement) {
+		const THREE = await import('three');
+
+		let renderer: InstanceType<typeof THREE.WebGLRenderer>;
+		try {
+			renderer = new THREE.WebGLRenderer({ canvas: el, alpha: true, antialias: true });
+		} catch {
+			return;
+		}
+		renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+		const cena = new THREE.Scene();
+		const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 100);
+		camera.position.z = 14;
+
+		const N = window.innerWidth < 768 ? 50 : 140;
+		const LIM = { x: 12, y: 5.5, z: 3 };
+		const DIST = 3.2;
+
+		// Limites acompanham a área visível da câmera, para a rede ocupar a largura toda.
+		const medirLimites = () => {
+			const metadeAltura = camera.position.z * Math.tan(((camera.fov / 2) * Math.PI) / 180);
+			LIM.y = metadeAltura * 0.9;
+			LIM.x = metadeAltura * camera.aspect * 0.95;
+		};
+
+		const ajustar = () => {
+			const w = el.clientWidth;
+			const h = el.clientHeight;
+			if (!w || !h) return;
+			renderer.setSize(w, h, false);
+			camera.aspect = w / h;
+			camera.updateProjectionMatrix();
+			medirLimites();
+		};
+		ajustar();
+		window.addEventListener('resize', ajustar);
+
+		const pos = new Float32Array(N * 3);
+		const vel = new Float32Array(N * 3);
+		for (let i = 0; i < N; i++) {
+			pos[i * 3] = (Math.random() * 2 - 1) * LIM.x;
+			pos[i * 3 + 1] = (Math.random() * 2 - 1) * LIM.y;
+			pos[i * 3 + 2] = (Math.random() * 2 - 1) * LIM.z;
+			vel[i * 3] = (Math.random() - 0.5) * 0.012;
+			vel[i * 3 + 1] = (Math.random() - 0.5) * 0.012;
+			vel[i * 3 + 2] = (Math.random() - 0.5) * 0.006;
+		}
+
+		const geoPontos = new THREE.BufferGeometry();
+		geoPontos.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+		const matPontos = new THREE.PointsMaterial({ size: 0.12, transparent: true, opacity: 0.6 });
+		const pontos = new THREE.Points(geoPontos, matPontos);
+
+		const linhas = new Float32Array(((N * (N - 1)) / 2) * 6);
+		const geoLinhas = new THREE.BufferGeometry();
+		geoLinhas.setAttribute('position', new THREE.BufferAttribute(linhas, 3));
+		const matLinhas = new THREE.LineBasicMaterial({ transparent: true, opacity: 0.16 });
+		const segmentos = new THREE.LineSegments(geoLinhas, matLinhas);
+
+		const grupo = new THREE.Group();
+		grupo.add(pontos, segmentos);
+		cena.add(grupo);
+
+		const aplicarCor = () => {
+			const valor = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
+			const cor = new THREE.Color(valor || 'royalblue');
+			matPontos.color = cor;
+			matLinhas.color = cor;
+		};
+		aplicarCor();
+		new MutationObserver(aplicarCor).observe(document.documentElement, {
+			attributes: true,
+			attributeFilter: ['data-theme'],
+		});
+
+		let alvoX = 0;
+		let alvoY = 0;
+		window.addEventListener('pointermove', (e) => {
+			alvoX = (e.clientX / window.innerWidth - 0.5) * 0.5;
+			alvoY = (e.clientY / window.innerHeight - 0.5) * 0.3;
+		});
+
+		let visivel = true;
+		let raf = 0;
+		const quadro = () => {
+			for (let i = 0; i < N * 3; i += 3) {
+				for (let k = 0; k < 3; k++) {
+					const lim = k === 0 ? LIM.x : k === 1 ? LIM.y : LIM.z;
+					pos[i + k] += vel[i + k];
+					if (pos[i + k] > lim || pos[i + k] < -lim) vel[i + k] *= -1;
+				}
+			}
+			geoPontos.attributes.position.needsUpdate = true;
+
+			let n = 0;
+			for (let a = 0; a < N; a++) {
+				for (let b = a + 1; b < N; b++) {
+					const dx = pos[a * 3] - pos[b * 3];
+					const dy = pos[a * 3 + 1] - pos[b * 3 + 1];
+					const dz = pos[a * 3 + 2] - pos[b * 3 + 2];
+					if (dx * dx + dy * dy + dz * dz < DIST * DIST) {
+						linhas.set([pos[a * 3], pos[a * 3 + 1], pos[a * 3 + 2], pos[b * 3], pos[b * 3 + 1], pos[b * 3 + 2]], n * 6);
+						n++;
+					}
+				}
+			}
+			geoLinhas.setDrawRange(0, n * 2);
+			geoLinhas.attributes.position.needsUpdate = true;
+
+			grupo.rotation.y += (alvoX - grupo.rotation.y) * 0.04;
+			grupo.rotation.x += (alvoY - grupo.rotation.x) * 0.04;
+
+			renderer.render(cena, camera);
+			raf = visivel && !document.hidden ? requestAnimationFrame(quadro) : 0;
+		};
+
+		const retomar = () => {
+			if (!raf && visivel && !document.hidden) raf = requestAnimationFrame(quadro);
+		};
+		new IntersectionObserver(([entrada]) => {
+			visivel = entrada.isIntersecting;
+			retomar();
+		}).observe(el);
+		document.addEventListener('visibilitychange', retomar);
+
+		retomar();
+		el.classList.add('is-on');
+	}
+
+	if (canvas && !reduzir) {
+		const agendar = () => {
+			const ric = (window as any).requestIdleCallback as ((cb: () => void) => void) | undefined;
+			ric ? ric(() => iniciar(canvas)) : setTimeout(() => iniciar(canvas), 200);
+		};
+		if (document.readyState === 'complete') agendar();
+		else window.addEventListener('load', agendar, { once: true });
+	}
+</script>
+
+<style>
+	.hero-scene {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		z-index: 0;
+		pointer-events: none;
+		opacity: 0;
+		transition: opacity 1.2s ease;
+		-webkit-mask-image: linear-gradient(to bottom, black 55%, transparent);
+		mask-image: linear-gradient(to bottom, black 55%, transparent);
+	}
+
+	.hero-scene.is-on {
+		opacity: 1;
+	}
+</style>

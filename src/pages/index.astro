@@ -2,6 +2,7 @@
 import Icon from '../presentation/components/Icon.astro';
 import RetroLayout from '../layouts/RetroLayout.astro';
 import AvatarFlip from '../presentation/components/AvatarFlip.astro';
+import HeroScene from '../presentation/components/HeroScene.astro';
 import FeaturedPosts from '../presentation/components/FeaturedPosts.astro';
 import SiteFooter from '../presentation/components/SiteFooter.astro';
 import EstudeComigo from '../presentation/components/EstudeComigo.astro';
@@ -40,6 +41,8 @@ const experiencia = experiences.map((e) => ({
 	description="Arquiteto de Soluções e Tech Lead, com mais de 10 anos em desenvolvimento de software. Resolvo problema de negócio com método e conhecimento: entendo antes de decidir, ensino e acompanho times a decidir com critério, com IA no jeito de trabalhar."
 	chromeTitle="nathan-amorim"
 >
+	<div class="hero-stage">
+	<HeroScene />
 	<header class="hero-grid">
 		<div class="hero-copy">
 			<p class="eyebrow">Arquiteto de Soluções · Tech Lead · Operação com IA</p>
@@ -67,6 +70,7 @@ const experiencia = experiences.map((e) => ({
 			</div>
 		</div>
 	</header>
+	</div>
 
 	<section class="busize-section" id="busize">
 		<p class="eyebrow" style="text-align: center;">Busize · Treinamento</p>
@@ -205,7 +209,14 @@ const experiencia = experiences.map((e) => ({
 		color: var(--accent);
 	}
 
+	.hero-stage {
+		position: relative;
+		overflow: hidden;
+	}
+
 	.hero-grid {
+		position: relative;
+		z-index: 1;
 		display: grid;
 		grid-template-columns: 1.15fr 0.85fr;
 		gap: 48px;
