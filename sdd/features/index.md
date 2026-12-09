@@ -39,6 +39,6 @@ main (feat-00 a feat-04 já mergeadas e em produção)
 | 21 | feat-21-tema-claro-escuro.md | feat/tema-claro-escuro | 21 | done |
 | 22 | feat-22-transicoes.md | feat/transicoes | 22 | done |
 | 24 | feat-24-link-biblioteca.md | feat/link-biblioteca | 24 | done |
-| 25 | feat-25-home-enxuta.md | feat/home-enxuta | 25 | in-progress |
-| 26 | feat-26-avatar-moeda.md | feat/avatar-moeda | 26 | todo |
+| 25 | feat-25-home-enxuta.md | feat/home-enxuta | 25 | done |
+| 26 | feat-26-avatar-moeda.md | feat/avatar-moeda | 26 | done |
 | 27 | feat-27-hero-3d.md | feat/hero-3d | 27 | todo |
