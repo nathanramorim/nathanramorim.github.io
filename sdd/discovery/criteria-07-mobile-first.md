@@ -28,7 +28,7 @@
 ### B · Cabeçalho
 - No celular, uma linha de até 64 px: nome, botão de tema e botão de menu.
 - Links (Início, Extensões de IA, Blog) entram num painel que abre abaixo do cabeçalho; foco preso no painel enquanto aberto e `Esc` fecha.
-- `.chrome-cta` ("Vamos conversar") some no celular; o WhatsApp fica no botão flutuante.
+- `.chrome-cta` ("Vamos conversar") fica na barra do celular, com destaque maior (decisão do Nathan, feat-29).
 - A partir de `--bp-sm`, volta o cabeçalho atual em linha.
 
 ### C · Primeira tela (hero)

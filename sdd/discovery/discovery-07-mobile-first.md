@@ -70,8 +70,8 @@ versão ampliada de uma base que já funciona.
 - Aplicativo ou PWA.
 
 ## 7. Perguntas para o Nathan
-1. **Menu no celular:** botão de menu que abre uma lista (recomendado) ou links
-   numa faixa com rolagem lateral abaixo do nome?
+1. **Menu no celular:** respondida. Menu hambúrguer, e "Vamos conversar" fica
+   na barra com mais destaque (feat-29).
 2. **Skills de IA na home:** faixa com rolagem lateral com os 8 cards
    (recomendado) ou só 3 cards e "ver todas" para `/projetos`?
 3. **Cena 3D no celular:** versão mais leve com menos pontos (recomendado),
