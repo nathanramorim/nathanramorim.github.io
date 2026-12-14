@@ -11,6 +11,13 @@
 - `src/layouts/RetroLayout.astro`: `nav#chrome-menu`, `.chrome-cta` fora do nav, botão `.chrome-menu-btn` com `aria-expanded` e `aria-controls`; script que abre e fecha (toque, `Esc`, toque fora, clique num link, volta para o computador).
 - `src/styles/global.css`: cabeçalho escrito do celular para o computador; a partir de 760 px volta a linha de links atual.
 
+## O que já existe
+| Item | Decisão | Justificativa |
+|------|---------|---------------|
+| `.chrome`, `.chrome-nav`, `.chrome-cta` | estender | Mesma barra, reescrita do celular para o computador |
+| `#tema-toggle` | reusar | Só ganha rótulo visível no painel |
+| Botão `.chrome-menu-btn` e seu script | criar | Não havia menu no celular |
+
 ## Critérios de aceitação
 - [x] Em 360 e 390 px: barra em uma linha, 64 px, sem texto quebrado e sem rolagem lateral.
 - [x] "Vamos conversar" com 44 px de altura, 15 px de texto e sombra de destaque.
