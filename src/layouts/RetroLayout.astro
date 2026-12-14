@@ -182,7 +182,7 @@ const WHATSAPP_URL =
 		<script>
 			// menu hambúrguer do celular: abre o painel de links abaixo da barra
 			const barraMenu = document.querySelector('.chrome');
-			const botaoMenu = document.querySelector('.chrome-menu-btn');
+			const botaoMenu = document.querySelector<HTMLButtonElement>('.chrome-menu-btn');
 			const painel = document.getElementById('chrome-menu');
 			if (barraMenu && botaoMenu && painel) {
 				const desktop = window.matchMedia('(min-width: 760px)');
@@ -198,6 +198,14 @@ const WHATSAPP_URL =
 					if (e.key === 'Escape' && barraMenu.classList.contains('menu-aberto')) {
 						alternar(false);
 						botaoMenu.focus();
+					}
+					// com o painel aberto, o Tab circula entre os itens do menu e o botão de fechar
+					if (e.key === 'Tab' && barraMenu.classList.contains('menu-aberto')) {
+						const itens = [...painel.querySelectorAll<HTMLElement>('a, button'), botaoMenu];
+						const atual = itens.indexOf(document.activeElement as HTMLElement);
+						const proximo = e.shiftKey ? (atual <= 0 ? itens.length - 1 : atual - 1) : (atual + 1) % itens.length;
+						e.preventDefault();
+						itens[proximo].focus();
 					}
 				});
 				document.addEventListener('click', (e) => {

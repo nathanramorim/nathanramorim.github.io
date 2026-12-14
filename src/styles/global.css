@@ -198,7 +198,7 @@ html[data-theme="escuro"] img.img-tema-claro{display:none !important;}
   top:0;
   z-index:40;
 }
-.chrome-title{font-size:16px; font-weight:800; color:var(--text); letter-spacing:-0.2px;}
+.chrome-title{display:inline-flex; align-items:center; min-height:44px; font-size:16px; font-weight:800; color:var(--text); letter-spacing:-0.2px;}
 .chrome-title:hover{text-decoration:none; color:var(--accent);}
 /* celular primeiro: nome, "Vamos conversar" em destaque e menu hambúrguer */
 .chrome-cta{
@@ -274,6 +274,7 @@ html[data-theme="escuro"] img.img-tema-claro{display:none !important;}
 /* a partir de 760px: links em linha, sem hambúrguer */
 @media (min-width: 760px){
   .chrome-menu-btn{display:none;}
+  .chrome-title{min-height:0;}
   .chrome-nav{
     display:flex;
     position:static;
@@ -716,7 +717,7 @@ h1.post-title{
 
 /* responsividade móvel */
 @media (max-width: 640px){
-  .chrome{padding:10px 16px;}
+  .chrome{padding:9px 16px 10px;}
   main{padding:40px 18px 72px;}
   h1.post-title{font-size:20px;}
   .index-hero{padding:40px 18px 16px;}

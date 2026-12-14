@@ -12,10 +12,12 @@
 - `src/styles/global.css`: cabeçalho escrito do celular para o computador; a partir de 760 px volta a linha de links atual.
 
 ## Critérios de aceitação
-- [x] Em 360 e 390 px: barra em uma linha, 65 px, sem texto quebrado e sem rolagem lateral.
+- [x] Em 360 e 390 px: barra em uma linha, 64 px, sem texto quebrado e sem rolagem lateral.
 - [x] "Vamos conversar" com 44 px de altura, 15 px de texto e sombra de destaque.
 - [x] Botão de menu com 44 x 44 px; links do painel com 48 px de altura.
 - [x] Menu abre e fecha por toque, `Esc` e toque fora; foco vai para o primeiro link.
 - [x] Tema claro e escuro conferidos; rótulo do tema mostra para qual tema vai trocar.
 - [x] 1280 px sem mudança visual.
+- [x] Com o menu aberto, Tab e Shift+Tab ficam presos no painel e no botão de fechar.
+- [x] Link do nome com 44 px de altura no celular.
 - [ ] Teste no iPhone (Nathan).
