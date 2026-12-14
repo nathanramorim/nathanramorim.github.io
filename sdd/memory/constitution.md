@@ -84,6 +84,10 @@ do GitHub, e a home leva o técnico até lá (discovery 06).
   de `RetroLayout.astro` define o atributo antes da primeira pintura.
 - Botão `#tema-toggle` na barra superior, com `aria-pressed`. É um `<button>`,
   então funciona com teclado.
+- O nome acessível e o texto visível do botão são fixos ("Tema escuro"). Quem
+  diz o estado é só o `aria-pressed` (`true` = tema escuro ligado). Nunca trocar
+  o texto conforme o tema. O estado também aparece sem depender só de cor: lua
+  preenchida quando ligado, mais a chave liga/desliga no menu do celular.
 - `color-scheme` é declarado por tema (`light` em `:root`, `dark` em
   `[data-theme="escuro"]`). Isso impede que o Auto Dark Mode do navegador
   escureça seções do tema claro por conta própria.
@@ -91,6 +95,20 @@ do GitHub, e a home leva o técnico até lá (discovery 06).
   fora, com justificativa no próprio código.
 - Imagens com fundo claro têm versão `-escuro.svg`, trocada por CSS
   (`.img-tema-claro` / `.img-tema-escuro`). Impressão mostra só a versão clara.
+
+### Cabeçalho (barra superior)
+- Fica em `RetroLayout.astro` e é escrito do celular para o computador. Página
+  com `hideChrome` (ex. `/bio`) não tem barra.
+- Celular: uma linha de 64 px com nome, "Vamos conversar" em destaque (44 px de
+  altura) e botão hambúrguer `.chrome-menu-btn` (44 x 44 px).
+- O hambúrguer usa `aria-expanded`, `aria-controls="chrome-menu"` e nome
+  "Abrir menu" / "Fechar menu".
+- O painel `nav#chrome-menu` tem os links (48 px de altura) e o botão de tema.
+  "Vamos conversar" fica sempre fora dele.
+- Menu aberto: foco vai para o primeiro link, Tab e Shift+Tab circulam entre o
+  painel e o botão de fechar. Fecha com `Esc`, toque fora, clique num link ou ao
+  passar para a largura de computador.
+- A partir de 760 px: links em linha, botão de tema só com ícone, sem hambúrguer.
 
 ## Regras (máx. 10)
 1. Nunca sobrescrever badges/pills (`.eyebrow`, `.chip`, `.hashtag`) com
