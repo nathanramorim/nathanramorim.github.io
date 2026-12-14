@@ -161,19 +161,14 @@ const WHATSAPP_URL =
 		</script>
 		<script>
 			const botaoTema = document.getElementById('tema-toggle');
-			const rotuloTema = document.querySelector('.tema-rotulo');
-			const atualizarRotulo = () => {
-				if (rotuloTema) rotuloTema.textContent = document.documentElement.getAttribute('data-theme') === 'escuro' ? 'Tema claro' : 'Tema escuro';
-			};
+			// nome e texto do botão são fixos ("Tema escuro"); quem muda é só o aria-pressed
 			function aplicarTema(t) {
 				document.documentElement.setAttribute('data-theme', t);
 				botaoTema.setAttribute('aria-pressed', String(t === 'escuro'));
-				atualizarRotulo();
 				try { localStorage.setItem('tema', t); } catch (e) {}
 			}
 			if (botaoTema) {
 				botaoTema.setAttribute('aria-pressed', String(document.documentElement.getAttribute('data-theme') === 'escuro'));
-				atualizarRotulo();
 				botaoTema.addEventListener('click', () => {
 					aplicarTema(document.documentElement.getAttribute('data-theme') === 'escuro' ? 'claro' : 'escuro');
 				});

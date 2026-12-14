@@ -15,7 +15,7 @@
 | Item | Decisão | Justificativa |
 |------|---------|---------------|
 | `.chrome`, `.chrome-nav`, `.chrome-cta` | estender | Mesma barra, reescrita do celular para o computador |
-| `#tema-toggle` | reusar | Só ganha rótulo visível no painel |
+| `#tema-toggle` | reusar | Ganha texto visível fixo e chave liga/desliga no painel |
 | Botão `.chrome-menu-btn` e seu script | criar | Não havia menu no celular |
 
 ## Critérios de aceitação
@@ -23,7 +23,7 @@
 - [x] "Vamos conversar" com 44 px de altura, 15 px de texto e sombra de destaque.
 - [x] Botão de menu com 44 x 44 px; links do painel com 48 px de altura.
 - [x] Menu abre e fecha por toque, `Esc` e toque fora; foco vai para o primeiro link.
-- [x] Tema claro e escuro conferidos; rótulo do tema mostra para qual tema vai trocar.
+- [x] Tema claro e escuro conferidos; botão com nome fixo "Tema escuro" e estado em `aria-pressed`. Substitui o rótulo que mostrava o tema de destino, que contradizia o nome acessível (WCAG 2.5.3).
 - [x] 1280 px sem mudança visual.
 - [x] Com o menu aberto, Tab e Shift+Tab ficam presos no painel e no botão de fechar.
 - [x] Link do nome com 44 px de altura no celular.
