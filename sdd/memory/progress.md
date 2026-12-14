@@ -4,7 +4,7 @@
 Fases 0 a 27 done e no ar (último merge: PR #48, home enxuta, avatar moeda, hero 3D).
 
 ## Features ativas
-Nenhuma em código. Discovery 07 em `sdd/discovery/*-07-mobile-first.md`.
+feat-29 (cabeçalho do celular) em PR. Discovery 07 em `sdd/discovery/*-07-mobile-first.md`.
 
 ## Próximo passo
 Responder as perguntas do discovery 07 e abrir feat-28 (base mobile-first),

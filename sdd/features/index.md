@@ -42,3 +42,4 @@ main (feat-00 a feat-04 já mergeadas e em produção)
 | 25 | feat-25-home-enxuta.md | feat/home-enxuta | 25 | done |
 | 26 | feat-26-avatar-moeda.md | feat/avatar-moeda | 26 | done |
 | 27 | feat-27-hero-3d.md | feat/hero-3d | 27 | done |
+| 29 | feat-29-cabecalho-celular.md | feat/cabecalho-celular | 29 | done |
