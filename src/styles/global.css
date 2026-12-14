@@ -173,6 +173,7 @@ a:focus-visible, button:focus-visible{outline:2px solid var(--accent); outline-o
 }
 .tema-toggle:hover{color:var(--accent); border-color:var(--surface-border-strong);}
 .tema-toggle[aria-pressed="true"]{color:var(--accent);}
+.tema-toggle[aria-pressed="true"] svg path{fill:currentColor;}
 
 /* imagens com versão por tema: a escura só aparece no tema escuro */
 /* !important: regras de layout de componentes (ex. .portfolio-image-wrap img) não podem vencer a troca de tema */

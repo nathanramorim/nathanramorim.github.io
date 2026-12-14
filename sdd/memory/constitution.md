@@ -86,8 +86,8 @@ do GitHub, e a home leva o técnico até lá (discovery 06).
   então funciona com teclado.
 - O nome acessível e o texto visível do botão são fixos ("Tema escuro"). Quem
   diz o estado é só o `aria-pressed` (`true` = tema escuro ligado). Nunca trocar
-  o texto conforme o tema. O estado também aparece sem depender só de cor: chave
-  liga/desliga no menu do celular, borda de destaque no computador.
+  o texto conforme o tema. O estado também aparece sem depender só de cor: lua
+  preenchida quando ligado, mais a chave liga/desliga no menu do celular.
 - `color-scheme` é declarado por tema (`light` em `:root`, `dark` em
   `[data-theme="escuro"]`). Isso impede que o Auto Dark Mode do navegador
   escureça seções do tema claro por conta própria.
